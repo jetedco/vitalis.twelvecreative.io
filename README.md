@@ -41,10 +41,10 @@ unsubscribed (CRM suppression) — see `/crm/README.md` W1–W8.
 | `consultation/` + `consultation/confirmed/` | Booking + appointment confirmation. |
 | `crm/` | GHL fields/tags/pipeline/workflow spec + full email & SMS templates. |
 | `images/` | Web-optimized brochure renders + gold logo + favicon/OG. |
-| `brochure/` | **Sales materials page** for brokers (`/brochure/`): language → document → download, plus build-your-own brochure. See below. |
+| `brochures/` | **Sales materials page** for brokers (`/brochures/`): language → document → download, plus build-your-own brochure. See below. `brochure/` only redirects to it. |
 | `.github/workflows/deploy.yml` | FTP deploy (Vitalis secrets required). |
 
-## Sales materials page (`/brochure/`)
+## Sales materials page (`/brochures/`)
 
 A page for brokers and the sales team, not part of the webinar funnel and not tracked (no GTM, `noindex`).
 
@@ -52,8 +52,8 @@ A page for brokers and the sales team, not part of the webinar funnel and not tr
 - **Broker versions** of the two brochures are not stored as separate PDFs. `tpl/<lang>/<brochure>.pdf` is the brochure with an empty advisor area on its last page; the page draws the chosen broker's photo and details onto it in the browser (`assets/pdf-lib.min.js`, letter shapes of the brochure typeface in `assets/glyphs.js`) and saves the result. Who is offered in which language is the `WHO` table in `index.html`; broker details are `PEOPLE`.
 - **Build your own** uses the same code with the visitor's photo, name, title, cell and email. Nothing is uploaded; it all happens on their device.
 - **Download names** follow one rule: in the file's own language, "Vitalis Tower" second, and no two downloads start with the same word (`NAME` in `index.html`).
-- **Updating a document:** replace the file under `brochure/files/` or `brochure/tpl/` and bump `v` in the manifest line of `index.html` (it is appended to every file URL so returning visitors get the new file).
-- Paths inside `brochure/` are relative, so the folder can move as a whole.
+- **Updating a document:** replace the file under `brochures/files/` or `brochures/tpl/` and bump `v` in the manifest line of `index.html` (it is appended to every file URL so returning visitors get the new file).
+- Paths inside `brochures/` are relative, so the folder can move as a whole. `/brochure/` (singular) redirects here.
 
 ## Hosting
 
