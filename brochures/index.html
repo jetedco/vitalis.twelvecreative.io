@@ -6,8 +6,20 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Discovery Materials | Vitalis Tower</title>
   <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="description" content="Brochures, floor plans, flyer and presentation for Vitalis Tower in Aventura, in English, Spanish, Portuguese and Russian.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vitalis Tower">
+  <meta property="og:title" content="Vitalis Tower | Discovery Materials">
+  <meta property="og:description" content="Brochures, floor plans, flyer and presentation for Vitalis Tower in Aventura, in English, Spanish, Portuguese and Russian.">
+  <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612031551">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
   <link rel="stylesheet" href="/css/brand.css">
-  <link rel="stylesheet" href="assets/site.css?v=202612031526">
+  <link rel="stylesheet" href="assets/site.css?v=202612031551">
   <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
@@ -18,7 +30,7 @@
       <img class="logo" src="assets/logo-white.png" alt="Vitalis Tower" width="982" height="894">
       <h1>Discovery Materials</h1>
       <p>Choose a language, pick what you need and download it.</p>
-      <a class="b hero-cta" href="#build"><span class="tag">For brokers</span>Build your own brochure</a>
+      <a class="b hero-cta" href="#build"><span class="t"><small>If you’re a real estate professional</small><strong>Click here to build your own brochure</strong></span><span class="arr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a>
     </div>
   </header>
 
@@ -34,7 +46,7 @@
     </section>
 
     <section class="step" id="build" aria-labelledby="h-build">
-      <div class="step-head"><span class="step-n">03</span><h2 id="h-build">Build your own brochure</h2><span class="tag">For brokers</span><p>Your photo and details on the last page.</p></div>
+      <div class="step-head"><span class="step-n">03</span><h2 id="h-build">Build your own brochure</h2><span class="tag">For real estate professionals</span><p>Your photo and details on the last page.</p></div>
       <div class="build">
         <form id="bform" novalidate>
           <fieldset class="f"><legend>Brochure</legend>
@@ -48,7 +60,8 @@
             <div class="photo">
               <canvas id="crop" width="536" height="640" aria-label="Photo crop. Drag to reposition."></canvas>
               <div>
-                <span class="filebtn"><span class="b ghost" id="pick-l">Choose photo</span><input type="file" id="bphoto" accept="image/*" aria-label="Choose photo"></span>
+                <span class="filebtn"><span class="b ghost" id="pick-l">Choose photo</span><input type="file" id="bphoto" accept="image/*" aria-label="Choose photo" aria-describedby="pstatus"></span>
+                <p class="pstatus" id="pstatus" role="alert">JPG or PNG, up to 25 MB. On a phone you can pick it from your photo library.</p>
                 <div class="f" style="margin:14px 0 0"><label for="bzoom">Zoom <small>Drag the photo to reposition it.</small></label><input type="range" id="bzoom" min="1" max="3" step="0.01" value="1" disabled></div>
               </div>
             </div>
@@ -74,13 +87,13 @@
   </main>
   <footer><div class="wrap">Vitalis Tower · 21291 NE 28th Ave, Aventura, FL 33180</div></footer>
 
-  <script src="assets/manifest.js?v=202612031526" defer></script>
-  <script src="assets/glyphs.js?v=202612031526" defer></script>
-  <script src="assets/engine.js?v=202612031526" defer></script>
+  <script src="assets/manifest.js?v=202612031551" defer></script>
+  <script src="assets/glyphs.js?v=202612031551" defer></script>
+  <script src="assets/engine.js?v=202612031551" defer></script>
   <script>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
-  const { $, el, LOCK, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, glyphs, unsupported, drawPreview, buildPdf, V, M } = VT;
+  const { $, el, LOCK, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, glyphs, unsupported, drawPreview, buildPdf, V, M } = VT;
   const PLANS = [
     ['ground', 'Ground Floor Plan', 'Retail spaces on the ground floor.'],
     ['fifth', 'Fifth Floor Plan', 'Office lines and unit numbers.'],
@@ -99,14 +112,14 @@
   function setLang(k) { state.lang = k; try { localStorage.setItem('vt-lang', k); } catch (e) {} renderLangs(); renderDocs(); $('#blang').value = k; syncBuilder(); }
 
   /* ---------- Step 2: documents ---------- */
-  // The versions with our own brokers' contact details live on a separate page behind a password.
-  const teamBtn = () => { const a = el('a', { className: 'b ghost', href: 'team/' }); a.innerHTML = LOCK.replace('<svg', '<svg class="lock"'); a.append('With our brokers’ contact details'); return a; };
+  // The versions with our own team's contact details live on a separate page behind a password.
+  const teamBtn = () => { const a = el('a', { className: 'b ghost', href: 'team/' }); a.innerHTML = LOCK.replace('<svg', '<svg class="lock"'); a.append('With our team’s contact details'); return a; };
   function brochureCard(kind, title, desc) {
     const L = state.lang, rel = `files/${L}/${kind}.pdf`;
     return el('article', { className: 'doc' }, el('div', { className: 'doc-thumb' }, el('img', { src: `assets/thumbs/${L}-${kind}.jpg${V}`, alt: `${title} cover`, width: 720, height: 556 })),
       el('div', {}, el('h3', { text: title }), el('p', { className: 'meta', text: `PDF · ${M.pages[rel]} pages · ${mb(rel)} · ${LANGS[L][0]}` }), el('p', { className: 'desc', text: desc }),
         el('div', { className: 'acts' }, dlBtn('Download PDF', () => saveUrl(rel + V, fileName(kind, L, '', 'pdf'))), teamBtn(),
-          el('a', { className: 'link', href: '#build', text: 'Brokers: use your own photo and details', onclick: () => { $('#bk-' + kind).checked = true; syncBuilder(); } }))));
+          el('a', { className: 'link', href: '#build', text: 'Real estate professionals: use your own photo and details', onclick: () => { $('#bk-' + kind).checked = true; syncBuilder(); } }))));
   }
   function simpleCard(title, meta, desc, thumb, tall, body) {
     return el('article', { className: 'doc' }, el('div', { className: 'doc-thumb' + (tall ? ' tall' : '') }, el('img', { src: thumb + V, alt: `${title} preview` })),
@@ -128,7 +141,7 @@
         dlBtn('Download', () => saveUrl(`files/plans/${f}.pdf${V}`, `${name} - Vitalis Tower.pdf`)))))));
   }
 
-  /* ---------- Step 3: build your own (for brokers) ---------- */
+  /* ---------- Step 3: build your own (for real estate professionals) ---------- */
   const B = { img: null, z: 1, ox: .5, oy: .3, male: null };
   const crop = $('#crop'), cx = crop.getContext('2d'), A = 134 / 160;
   function cropRect() { const { img, z } = B, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; let cw = iw, ch = iw / A; if (ch > ih) { ch = ih; cw = ih * A; } cw /= z; ch /= z; return { sx: B.ox * (iw - cw), sy: B.oy * (ih - ch), cw, ch, iw, ih }; }
@@ -140,8 +153,21 @@
     if (two) { const o = $('#badv-o'); if (o.dataset.lang !== v.lang) { o.dataset.lang = v.lang; o.textContent = ''; t.adv.forEach((label, i) => o.append(el('label', { className: 'chip' }, el('input', { type: 'radio', name: 'badv', id: 'badv-' + i, value: String(i), checked: B.male === (i === 1), onchange: () => { B.male = i === 1; syncBuilder(); } }), el('span', { text: label })))); } }
     cancelAnimationFrame(raf); raf = requestAnimationFrame(async () => { await glyphs(); drawPreview($('#pv'), v.kind, v.lang, v.name || v.cell || v.email || v.role ? v : { ...v, name: 'Your name', cell: '+1 305 000 0000', email: 'you@email.com' }, B.img ? crop.toDataURL('image/jpeg', .85) : null); });
   }
-  $('#bphoto').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const img = new Image(); img.onload = () => { B.img = img; B.z = 1; B.ox = .5; B.oy = .3; $('#bzoom').value = 1; $('#bzoom').disabled = false; crop.classList.add('has'); $('#pick-l').textContent = 'Change photo'; paintCrop(); syncBuilder(); };
-    img.onerror = () => { $('#bstatus').className = 'status err'; $('#bstatus').textContent = 'That file could not be read as a photo. Try a JPG or PNG.'; }; img.src = URL.createObjectURL(f); });
+  // Anything wrong with the photo is said right beside the photo box.
+  const MAXMB = 25, NOPE = 'This is not a photo, or it’s too heavy.', pstat = (msg, err) => { const p = $('#pstatus'); p.textContent = msg; p.className = 'pstatus' + (err ? ' err' : ''); };
+  $('#bphoto').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return; const mbs = f.size / 1048576, keep = B.img ? ' Your current photo is still in place.' : '';
+    if (mbs > MAXMB) { pstat(`${NOPE} This one is ${mbs.toFixed(0)} MB. Choose a JPG or PNG under ${MAXMB} MB.${keep}`, true); e.target.value = ''; return; }
+    if (f.type && !f.type.startsWith('image/')) { pstat(`${NOPE} Choose a JPG or PNG under ${MAXMB} MB.${keep}`, true); e.target.value = ''; return; }
+    pstat('Opening your photo.'); const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      try { const was = B.img; B.img = img; B.z = 1; B.ox = .5; B.oy = .3; paintCrop(); crop.toDataURL('image/jpeg', .5); if (was && was.src.startsWith('blob:')) URL.revokeObjectURL(was.src); }
+      catch (err) { B.img = null; cx.clearRect(0, 0, 536, 640); crop.classList.remove('has'); pstat(`${NOPE} Choose a smaller JPG or PNG.`, true); e.target.value = ''; syncBuilder(); return; }
+      $('#bzoom').value = 1; $('#bzoom').disabled = false; crop.classList.add('has'); $('#pick-l').textContent = 'Change photo'; $('#bstatus').textContent = '';
+      const small = img.naturalWidth < 400 || img.naturalHeight < 480;
+      pstat(small ? `Photo added, but it is small (${img.naturalWidth} × ${img.naturalHeight} pixels) and may print soft. A larger one will look sharper.` : 'Photo added. Drag it to reposition, or zoom in.', false); syncBuilder(); };
+    img.onerror = () => { URL.revokeObjectURL(url); pstat(`${NOPE} Choose a JPG or PNG under ${MAXMB} MB.${keep}`, true); e.target.value = ''; };
+    img.src = url; });
   $('#bzoom').addEventListener('input', e => { B.z = +e.target.value; paintCrop(); syncBuilder(); });
   let drag = null;
   crop.addEventListener('pointerdown', e => { if (!B.img) return; drag = { x: e.clientX, y: e.clientY, ox: B.ox, oy: B.oy }; crop.setPointerCapture(e.pointerId); });
@@ -152,7 +178,7 @@
   $('#bform').addEventListener('submit', async e => {
     e.preventDefault(); const v = bval(), st = $('#bstatus'), btn = $('#bgo'), fail = (msg, id) => { st.className = 'status err'; st.textContent = msg; if (id) $('#' + id).focus(); };
     await glyphs(); const t = TXT[v.lang];
-    if (!B.img) return fail('Add your photo first.', 'bphoto');
+    if (!B.img) { pstat('Add your photo first.', true); $('#crop').scrollIntoView({ block: 'center', behavior: 'smooth' }); return fail('Add your photo first. See the note beside the photo box.'); }
     if (!v.name.trim()) return fail('Enter your full name.', 'bname');
     if (!v.cell) return fail('Enter your cell number.', 'bcell');
     if (!/^\S+@\S+\.\S+$/.test(v.email)) return fail('Enter your email address, for example name@company.com.', 'bemail');
@@ -160,8 +186,8 @@
     const bad = unsupported(v.name.toLocaleUpperCase(v.lang) + v.role + v.cell + v.email); if (bad.length) return fail(`These characters cannot be printed in the brochure's typeface: ${bad.join(' ')}. Remove them and try again.`);
     btn.disabled = true; st.className = 'status'; st.textContent = 'Building your brochure. This takes a few seconds.';
     try { const jpeg = new Uint8Array(await (await new Promise(r => crop.toBlob(r, 'image/jpeg', .92))).arrayBuffer()), out = await buildPdf(v.kind, v.lang, v, jpeg);
-      const who = v.name.trim().replace(/\s+/g, ' ').replace(/[\\/:*?"<>|]/g, ''), name = fileName(v.kind, v.lang, who, 'pdf'), url = saveBytes(out, name);
-      st.textContent = 'Your brochure is ready and the download has started. '; st.append(el('a', { href: url, download: name, text: 'Download again' })); }
+      const who = v.name.trim().replace(/\s+/g, ' ').replace(/[\\/:*?"<>|]/g, ''), name = fileName(v.kind, v.lang, who, 'pdf');
+      VT.deliver(st, out, name, 'Your brochure is ready and the download has started.'); }
     catch (err) { fail('The brochure could not be built. Check your connection and try again.'); console.error(err); }
     btn.disabled = false;
   });

@@ -1,5 +1,5 @@
 'use strict';
-/* Shared by the Discovery Materials page and the brokers' page: names, wording, the last-page engine and saving files. */
+/* Shared by the Discovery Materials page and the team page: names, wording, the last-page engine and saving files. */
 (function () {
   const BASE = window.VT_BASE || '', M = window.VT_M, V = '?v=' + M.v;
   const $ = (s, r = document) => r.querySelector(s);
@@ -28,6 +28,13 @@
   /* ---------- Saving files ---------- */
   function saveUrl(url, name) { const a = el('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove(); }
   function saveBytes(bytes, name) { const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })); saveUrl(url, name); setTimeout(() => URL.revokeObjectURL(url), 10 * 60 * 1000); return url; }
+
+  // After a brochure is built: start the download, leave a way to get it again, and on phones offer the share sheet (Save to Files, WhatsApp, Messages).
+  function deliver(statusEl, bytes, name, msg) {
+    const url = saveBytes(bytes, name); statusEl.className = 'status'; statusEl.textContent = msg + ' '; statusEl.append(el('a', { href: url, download: name, text: 'Download again' }));
+    try { const file = new File([bytes], name, { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) statusEl.append(' · ', el('button', { type: 'button', className: 'linkbtn', text: 'Share or save it', onclick: () => navigator.share({ files: [file], title: name }).catch(() => {}) })); } catch (e) {}
+  }
 
   /* ---------- Last-page engine: one layout, drawn as the preview (SVG) and into the PDF ---------- */
   const C = { gold: '#CC924E', navy: '#172030', body: '#2A3345', brown: '#8A5D25', role: '#6B6F78' };
@@ -85,5 +92,5 @@
       for (const [dx, d] of advances(o.str, o.size, o.wt, o.ls).glyphs) if (d) page.drawSvgPath(d, { x: (o.x + dx) * K, y: Y(o.base), scale: o.size * K / 1000, color: col, borderWidth: 0 }); }
     return pdf.save();
   }
-  window.VT = { BASE, M, V, $, el, ICON, LOCK, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf };
+  window.VT = { BASE, M, V, $, el, ICON, LOCK, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf };
 })();

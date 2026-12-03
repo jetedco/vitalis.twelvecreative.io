@@ -4,16 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Our Brokers' Brochures | Vitalis Tower</title>
+  <title>Our Team's Brochures | Vitalis Tower</title>
   <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="description" content="Vitalis Tower brochures with our team’s contact details. For the sales team.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vitalis Tower">
+  <meta property="og:title" content="Vitalis Tower | Team Brochures">
+  <meta property="og:description" content="Vitalis Tower brochures with our team’s contact details. For the sales team.">
+  <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/team/">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612031551">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
   <link rel="stylesheet" href="/css/brand.css">
-  <link rel="stylesheet" href="../assets/site.css?v=202612031526">
+  <link rel="stylesheet" href="../assets/site.css?v=202612031551">
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
 <body>
   <header class="top"><div class="wrap">
     <img src="../assets/logo-white.png" alt="Vitalis Tower" width="982" height="894">
-    <h1>Brochures with our brokers’ contact details</h1>
+    <h1>Brochures with our team’s contact details</h1>
     <a href="../">All Discovery Materials</a>
   </div></header>
   <main class="wrap plain">
@@ -31,7 +43,7 @@
         <div class="langs" id="langs"></div>
       </section>
       <section class="step" aria-labelledby="h-docs">
-        <div class="step-head"><span class="step-n">02</span><h2 id="h-docs">Choose a brochure and a broker</h2><p id="docs-lang"></p></div>
+        <div class="step-head"><span class="step-n">02</span><h2 id="h-docs">Choose a brochure and a team member</h2><p id="docs-lang"></p></div>
         <div class="docs" id="docs"></div>
       </section>
     </div>
@@ -39,14 +51,14 @@
   <footer><div class="wrap">Vitalis Tower · 21291 NE 28th Ave, Aventura, FL 33180</div></footer>
 
   <script>window.VT_BASE = '../';</script>
-  <script src="../assets/manifest.js?v=202612031526" defer></script>
-  <script src="../assets/glyphs.js?v=202612031526" defer></script>
-  <script src="../assets/engine.js?v=202612031526" defer></script>
+  <script src="../assets/manifest.js?v=202612031551" defer></script>
+  <script src="../assets/glyphs.js?v=202612031551" defer></script>
+  <script src="../assets/engine.js?v=202612031551" defer></script>
   <script>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
-  const { $, el, LANGS, TXT, fileName, mb, dlBtn, saveBytes, bytesOf, buildPdf, V, M, BASE } = VT;
-  let T = null;                                   // brokers' details, readable only after the password opens assets/team.bin
+  const { $, el, LANGS, TXT, fileName, mb, dlBtn, bytesOf, buildPdf, V, M, BASE } = VT;
+  let T = null;                                   // the team's details, readable only after the password opens assets/team.bin
   const state = { lang: 'en', who: { primary: null, fifth: null } };
   try { const s = localStorage.getItem('vt-lang'); if (s && LANGS[s]) state.lang = s; } catch (e) {}
 
@@ -84,17 +96,16 @@
       el('span', {}, el('img', { src: 'data:image/jpeg;base64,' + T.people[k].photo, alt: '', width: 30, height: 30 }), T.people[k].full)));
     const btn = dlBtn('Download PDF', async () => {
       const k = state.who[kind]; status.className = 'status';
-      if (!k) { status.className = 'status err'; status.textContent = 'Choose a broker first.'; return; }
+      if (!k) { status.className = 'status err'; status.textContent = 'Choose a team member first.'; return; }
       btn.disabled = true; status.textContent = `Preparing ${T.people[k].full}’s brochure. This takes a few seconds.`;
-      try { const out = await buildPdf(kind, L, person(k, L), photo(k)), name = fileName(kind, L, T.people[k].full, 'pdf'), url = saveBytes(out, name);
-        status.textContent = 'Your download has started. '; status.append(el('a', { href: url, download: name, text: 'Download again' })); }
+      try { const out = await buildPdf(kind, L, person(k, L), photo(k)); VT.deliver(status, out, fileName(kind, L, T.people[k].full, 'pdf'), 'Your download has started.'); }
       catch (e) { status.className = 'status err'; status.textContent = 'The brochure could not be prepared. Check your connection and try again.'; console.error(e); }
       btn.disabled = false;
     });
     return el('article', { className: 'doc' }, el('div', { className: 'doc-thumb' }, el('img', { src: `${BASE}assets/thumbs/${L}-${kind}.jpg${V}`, alt: `${title} cover`, width: 720, height: 556 })),
       el('div', {}, el('h3', { text: title }), el('p', { className: 'meta', text: `PDF · ${M.pages[rel]} pages · ${mb(rel)} · ${LANGS[L][0]}` }),
         who.length ? [el('fieldset', { className: 'who' }, el('legend', { text: 'Whose contact details go on the last page?' }), el('div', { className: 'chips' }, chips)), el('div', { className: 'acts' }, btn), status]
-                   : el('p', { className: 'note', text: `There is no broker version of this brochure in ${LANGS[L][1]} yet.` })));
+                   : el('p', { className: 'note', text: `There is no team version of this brochure in ${LANGS[L][1]} yet.` })));
   }
   function renderDocs() { const box = $('#docs'); box.textContent = ''; $('#docs-lang').textContent = `Showing ${LANGS[state.lang][1]} brochures.`; box.append(card('primary', 'Primary Brochure'), card('fifth', 'The Fifth Floor Brochure')); }
   });
