@@ -1,5 +1,5 @@
 'use strict';
-/* Shared by the Discovery Materials page and the brokers' page: names, wording, the last-page engine and saving files. */
+/* Shared by the Discovery Materials page and the team page: names, wording, the last-page engine and saving files. */
 (function () {
   const BASE = window.VT_BASE || '', M = window.VT_M, V = '?v=' + M.v;
   const $ = (s, r = document) => r.querySelector(s);

@@ -17,13 +17,6 @@ h1, h2, h3 { text-wrap: balance; }
 .hero-panel h1 { font-size: clamp(30px, 4.4vw, 44px); margin: 0 0 10px; color: #fff; }
 .hero-panel p { margin: 0; color: rgba(242,236,223,.78); font-size: 15.5px; max-width: 44ch; text-wrap: balance; }
 .tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: var(--v-navy); color: var(--v-gold-bright); white-space: nowrap; }
-/* The brokers' button in the hero: raised, so it reads as a button at a glance */
-.b.hero-cta { margin-top: 22px; display: flex; text-transform: none; letter-spacing: 0; font-size: 15.5px; font-weight: 700; line-height: 1.3; text-align: left; padding: 15px 18px 15px 20px; border-radius: 14px; color: #1B1508;
-  background: linear-gradient(180deg, #E6CD95 0%, #CBAA69 55%, #B8975A 100%); border: 1px solid #8F7440;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 5px 0 #7C6332, 0 14px 22px rgba(0,0,0,.42); transition: transform .08s, box-shadow .08s; }
-.b.hero-cta:hover { background: linear-gradient(180deg, #EDD6A2 0%, #D2B273 55%, #BF9E61 100%); border-color: #8F7440; }
-.b.hero-cta:active { transform: translateY(4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 #7C6332, 0 4px 8px rgba(0,0,0,.4); }
-.b.hero-cta svg { width: 20px; height: 20px; margin-left: auto; }
 .step-head .tag { align-self: center; border: 1px solid var(--v-gold); background: transparent; }
 @media (max-width: 720px) { .hero-panel { position: static; width: auto; box-shadow: none; padding: 24px 22px 26px; } }
 
@@ -117,7 +110,7 @@ fieldset.f { border: 0; padding: 0; min-width: 0; }
 footer { border-top: 1px solid var(--line); padding: 26px 0 50px; font-size: 13px; color: var(--color-soft); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   
-/* Buttons that lead to the brokers' page, and that page itself */
+/* Buttons that lead to the team page, and that page itself */
 .b svg.lock { width: 15px; height: 15px; }
 .doc .acts .b.ghost { padding: 12px 20px; }
 .gate { max-width: 460px; background: var(--v-charcoal); border: 1px solid var(--v-slate); border-radius: var(--radius); padding: 28px; }
@@ -144,3 +137,34 @@ main.wrap.plain { padding-top: 44px; }
 .chip span { min-height: 44px; }
 @media (max-width: 520px) { .photo { grid-template-columns: 110px 1fr; gap: 14px; } .photo canvas { width: 110px; height: 131px; } .hero-panel { padding-bottom: 32px; } }
 .photo input[type=range] { height: 36px; margin: 0; }
+
+/* ---------- Refinements: tailored controls, serif accents from the brochures ---------- */
+.hero-panel p { font-family: var(--font-script); font-style: italic; font-weight: 500; font-size: 21px; line-height: 1.25; color: #EDE4CF; max-width: 30ch; }
+.hero-panel h1 { letter-spacing: .02em; }
+.step-n { font-family: var(--font-script); font-style: italic; font-weight: 600; font-size: 32px; letter-spacing: 0; line-height: .9; color: var(--v-gold-bright); }
+.step-head { align-items: center; }
+.step-head h2 { letter-spacing: .04em; }
+.doc { box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.link { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* Primary buttons: brushed gold with a fine top light and a soft lift */
+.b { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; padding: 14px 26px; color: #1B1508;
+  background: linear-gradient(180deg, #DCC48E 0%, #C6A768 48%, #B39356 100%); border: 1px solid #9A7D43;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(60,40,0,.18), 0 1px 2px rgba(0,0,0,.28); transition: transform .12s, box-shadow .12s; }
+.b:hover { background: linear-gradient(180deg, #E5CF9C 0%, #CFB174 48%, #BB9B5E 100%); border-color: #9A7D43; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(60,40,0,.18), 0 6px 14px rgba(0,0,0,.28); }
+.b:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(60,40,0,.32); }
+.b[disabled] { transform: none; }
+.b.ghost, .b.ghost:hover, .b.ghost:active { background: transparent; box-shadow: none; transform: none; }
+.lang[aria-pressed="true"] { background: linear-gradient(180deg, #DCC48E 0%, #C6A768 48%, #B39356 100%); border-color: #9A7D43; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+/* The real-estate-professionals button in the hero: a raised gold bar with a two-line label and an arrow medallion */
+.b.hero-cta { margin-top: 24px; display: flex; align-items: center; gap: 16px; text-align: left; text-transform: none; letter-spacing: 0; padding: 13px 14px 13px 22px; border-radius: 12px;
+  background: linear-gradient(180deg, #E6D09C 0%, #CBAD6E 46%, #B39254 100%); border: 1px solid #8E7239;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 0 rgba(70,48,0,.22), 0 2px 3px rgba(0,0,0,.35), 0 14px 28px rgba(0,0,0,.42); }
+.b.hero-cta:hover { background: linear-gradient(180deg, #EEDAAA 0%, #D3B678 46%, #BB9A5C 100%); transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(70,48,0,.22), 0 3px 4px rgba(0,0,0,.35), 0 20px 34px rgba(0,0,0,.46); }
+.b.hero-cta:active { transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(70,48,0,.4), 0 1px 2px rgba(0,0,0,.4); }
+.hero-cta .t { display: grid; gap: 4px; }
+.hero-cta small { font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(27,21,8,.74); }
+.hero-cta strong { font-size: 16px; font-weight: 700; letter-spacing: .01em; line-height: 1.25; }
+.hero-cta .arr { margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--v-navy); color: var(--v-gold-bright); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 1px 2px rgba(0,0,0,.45); }
+.hero-cta .arr svg { width: 16px; height: 16px; }
+.step-head .tag { font-size: 10px; letter-spacing: .16em; padding: 6px 11px; color: var(--v-gold-bright); }
+.hero-cta small, .hero-cta strong { text-wrap: balance; }
