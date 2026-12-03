@@ -41,12 +41,12 @@ unsubscribed (CRM suppression) — see `/crm/README.md` W1–W8.
 | `consultation/` + `consultation/confirmed/` | Booking + appointment confirmation. |
 | `crm/` | GHL fields/tags/pipeline/workflow spec + full email & SMS templates. |
 | `images/` | Web-optimized brochure renders + gold logo + favicon/OG. |
-| `brochures/` | **Sales materials page** for brokers (`/brochures/`): language → document → download, plus build-your-own brochure. See below. `brochure/` only redirects to it. |
+| `brochures/` | **Discovery Materials page** (`/brochures/`): language → document → download, plus build-your-own brochure. See below. `brochure/` only redirects to it. |
 | `.github/workflows/deploy.yml` | FTP deploy (Vitalis secrets required). |
 
-## Sales materials page (`/brochures/`)
+## Discovery Materials page (`/brochures/`)
 
-A page for brokers and the sales team, not part of the webinar funnel and not tracked (no GTM, `noindex`).
+The downloads page (the build-your-own section is marked as for brokers), not part of the webinar funnel and not tracked (no GTM, `noindex`).
 
 - **Flow:** choose a language (English, Español, Português, Русский) → choose a document (Primary Brochure, The Fifth Brochure, one-page flyer, presentation, floor plans) → download.
 - **Broker versions** of the two brochures are not stored as separate PDFs. `tpl/<lang>/<brochure>.pdf` is the brochure with an empty advisor area on its last page; the page draws the chosen broker's photo and details onto it in the browser (`assets/pdf-lib.min.js`, letter shapes of the brochure typeface in `assets/glyphs.js`) and saves the result. Who is offered in which language is the `WHO` table in `index.html`; broker details are `PEOPLE`.

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Sales Materials | Vitalis Tower</title>
+  <title>Discovery Materials | Vitalis Tower</title>
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="stylesheet" href="/css/brand.css">
   <!-- Relative links below need the trailing slash: /brochure -> /brochure/ -->
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
   <style>
-    /* ---------- Sales materials page (self-contained; tokens come from /css/brand.css) ---------- */
+    /* ---------- Discovery Materials page (self-contained; tokens come from /css/brand.css) ---------- */
     :root { --line: rgba(242,236,223,.14); --field: #111315; }
     body { font-size: 16px; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
@@ -26,7 +26,10 @@
       background: var(--v-navy); border-top: 3px solid var(--v-gold); padding: 26px 30px 28px; box-shadow: 0 24px 50px rgba(0,0,0,.35); }
     .hero-panel .logo { width: 84px; margin: 0 0 16px; }
     .hero-panel h1 { font-size: clamp(30px, 4.4vw, 44px); margin: 0 0 10px; color: #fff; }
-    .hero-panel p { margin: 0; color: rgba(242,236,223,.78); font-size: 15.5px; max-width: 44ch; }
+    .hero-panel p { margin: 0; color: rgba(242,236,223,.78); font-size: 15.5px; max-width: 44ch; text-wrap: balance; }
+    .tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: var(--v-navy); color: var(--v-gold-bright); white-space: nowrap; }
+    .b.hero-cta { margin-top: 20px; padding: 10px 22px 10px 10px; flex-wrap: wrap; }
+    .step-head .tag { align-self: center; border: 1px solid var(--v-gold); background: transparent; }
     @media (max-width: 720px) { .hero-panel { position: static; width: auto; box-shadow: none; padding: 24px 22px 26px; } }
 
     main.wrap { padding-top: 104px; padding-bottom: 40px; }
@@ -124,16 +127,16 @@
   <header class="hero">
     <img src="assets/hero.jpg" alt="Vitalis Tower seen from the street in daylight" width="2200" height="1000">
     <div class="hero-panel">
-      <img class="logo" src="/images/brand/logo-gold.png" alt="Vitalis Tower" width="982" height="894">
-      <p class="eyebrow">Broker resources</p>
-      <h1>Sales materials</h1>
-      <p>Choose a language, pick what you need and download it. You can also build a brochure with your own photo and contact details.</p>
+      <img class="logo" src="assets/logo-white.png" alt="Vitalis Tower" width="982" height="894">
+      <h1>Discovery Materials</h1>
+      <p>Choose a language, pick what you need and download it.</p>
+      <a class="b hero-cta" href="#build"><span class="tag">For brokers</span>Build your own brochure</a>
     </div>
   </header>
 
   <main class="wrap">
     <section class="step" aria-labelledby="h-lang">
-      <div class="step-head"><span class="step-n">01</span><h2 id="h-lang">Choose a language</h2><p>The language your client reads.</p></div>
+      <div class="step-head"><span class="step-n">01</span><h2 id="h-lang">Choose a language</h2><p>Everything comes in up to four languages.</p></div>
       <div class="langs" id="langs"></div>
     </section>
 
@@ -143,7 +146,7 @@
     </section>
 
     <section class="step" id="build" aria-labelledby="h-build">
-      <div class="step-head"><span class="step-n">03</span><h2 id="h-build">Build your own brochure</h2><p>Your photo and details on the last page.</p></div>
+      <div class="step-head"><span class="step-n">03</span><h2 id="h-build">Build your own brochure</h2><span class="tag">For brokers</span><p>Your photo and details on the last page.</p></div>
       <div class="build">
         <form id="bform" novalidate>
           <fieldset class="f"><legend>Brochure</legend>
@@ -181,12 +184,12 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap">Vitalis Tower · 21291 NE 28th Ave, Aventura, FL 33180 · For brokers and the sales team.</div></footer>
+  <footer><div class="wrap">Vitalis Tower · 21291 NE 28th Ave, Aventura, FL 33180</div></footer>
 
   <script src="assets/glyphs.js" defer></script>
   <script>
   'use strict';
-  const M = {"files":{"files/en/primary.pdf":10192452,"tpl/en/primary.pdf":9960884,"tpl/en/fifth.pdf":8390157,"files/es/primary.pdf":10423363,"tpl/es/primary.pdf":10042128,"tpl/es/fifth.pdf":8489278,"files/pt/primary.pdf":10456009,"tpl/pt/primary.pdf":10073542,"tpl/pt/fifth.pdf":8513449,"files/ru/primary.pdf":10443204,"tpl/ru/primary.pdf":10069092,"tpl/ru/fifth.pdf":8580660,"files/en/flyer.png":6384197,"files/es/flyer.png":5911499,"files/pt/flyer.png":5914533,"files/ru/flyer.png":5841959,"files/en/presentation.pdf":28387360,"files/es/presentation.pdf":28393474,"files/plans/ground.pdf":183385,"files/plans/fifth.pdf":242984,"files/plans/sixth.pdf":210088,"files/plans/5th-layout.pdf":766872,"files/plans/6th-layout.pdf":2129965},"pages":{"files/en/primary.pdf":11,"tpl/en/primary.pdf":11,"tpl/en/fifth.pdf":8,"files/es/primary.pdf":11,"tpl/es/primary.pdf":11,"tpl/es/fifth.pdf":8,"files/pt/primary.pdf":11,"tpl/pt/primary.pdf":11,"tpl/pt/fifth.pdf":8,"files/ru/primary.pdf":11,"tpl/ru/primary.pdf":11,"tpl/ru/fifth.pdf":8,"files/en/presentation.pdf":36,"files/es/presentation.pdf":36,"files/plans/ground.pdf":1,"files/plans/fifth.pdf":1,"files/plans/sixth.pdf":1,"files/plans/5th-layout.pdf":1,"files/plans/6th-layout.pdf":1},"v":"202612031340"};
+  const M = {"files":{"files/en/primary.pdf":10192452,"tpl/en/primary.pdf":9960884,"tpl/en/fifth.pdf":8390157,"files/es/primary.pdf":10423363,"tpl/es/primary.pdf":10042128,"tpl/es/fifth.pdf":8489278,"files/pt/primary.pdf":10456009,"tpl/pt/primary.pdf":10073542,"tpl/pt/fifth.pdf":8513449,"files/ru/primary.pdf":10443204,"tpl/ru/primary.pdf":10069092,"tpl/ru/fifth.pdf":8580660,"files/en/flyer.png":6384197,"files/es/flyer.png":5911499,"files/pt/flyer.png":5914533,"files/ru/flyer.png":5841959,"files/en/presentation.pdf":28387360,"files/es/presentation.pdf":28393474,"files/plans/ground.pdf":183385,"files/plans/fifth.pdf":242984,"files/plans/sixth.pdf":210088,"files/plans/5th-layout.pdf":766872,"files/plans/6th-layout.pdf":2129965},"pages":{"files/en/primary.pdf":11,"tpl/en/primary.pdf":11,"tpl/en/fifth.pdf":8,"files/es/primary.pdf":11,"tpl/es/primary.pdf":11,"tpl/es/fifth.pdf":8,"files/pt/primary.pdf":11,"tpl/pt/primary.pdf":11,"tpl/pt/fifth.pdf":8,"files/ru/primary.pdf":11,"tpl/ru/primary.pdf":11,"tpl/ru/fifth.pdf":8,"files/en/presentation.pdf":36,"files/es/presentation.pdf":36,"files/plans/ground.pdf":1,"files/plans/fifth.pdf":1,"files/plans/sixth.pdf":1,"files/plans/5th-layout.pdf":1,"files/plans/6th-layout.pdf":1},"v":"202612031522"};
   const V = '?v=' + M.v;
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v); } kids.flat().forEach(k => k && e.append(k)); return e; };
