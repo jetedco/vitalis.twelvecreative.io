@@ -41,7 +41,20 @@ unsubscribed (CRM suppression) — see `/crm/README.md` W1–W8.
 | `consultation/` + `consultation/confirmed/` | Booking + appointment confirmation. |
 | `crm/` | GHL fields/tags/pipeline/workflow spec + full email & SMS templates. |
 | `images/` | Web-optimized brochure renders + gold logo + favicon/OG. |
+| `brochures/` | **Discovery Materials page** (`/brochures/`): language → document → download, plus build-your-own brochure. See below. `brochure/` only redirects to it. |
 | `.github/workflows/deploy.yml` | FTP deploy (Vitalis secrets required). |
+
+## Discovery Materials page (`/brochures/`)
+
+The downloads page. Not part of the webinar funnel and not tracked (no GTM, `noindex`). `/brochure/` (singular) only redirects to it.
+
+- **Flow:** choose a language (English, Español, Português, Русский) → choose a document (Primary Brochure, The Fifth Floor Brochure, one-page flyer, presentation, floor plans) → download. The two brochures here carry no advisor on the last page.
+- **Our brokers' versions** are on a separate page, `brochures/team/`, behind a password. The brokers' names, numbers, emails and photos are not in any page or script: they are stored encrypted in `assets/team.bin` (AES-GCM, key derived from the password) and only readable in the browser after the right password is typed. The password is not in this repo; changing it or a broker's details means regenerating `team.bin`.
+- **Build your own** (marked "For brokers" on the page) puts the visitor's photo, name, title, cell and email on the brochure's last page. Nothing is uploaded; it happens on their device.
+- **How broker and custom versions are made:** `tpl/<lang>/<brochure>.pdf` is the brochure with an empty advisor area on its last page. `assets/engine.js` draws the photo and details onto it in the browser (`assets/pdf-lib.min.js`; letter shapes of the brochure typeface in `assets/glyphs.js`) and saves the result, so no per-broker PDFs are stored.
+- **Download names** follow one rule: in the file's own language, "Vitalis Tower" second, and no two downloads start with the same word (`NAME` in `assets/engine.js`).
+- **Updating a document:** replace the file under `brochures/files/` or `brochures/tpl/`, update its size in `assets/manifest.js`, and bump `v` there and in the `?v=` links of both pages so returning visitors get the new file.
+- Paths inside `brochures/` are relative, so the folder can move as a whole.
 
 ## Hosting
 

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Discovery Materials | Vitalis Tower</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="stylesheet" href="/css/brand.css">
+  <link rel="stylesheet" href="assets/site.css?v=202612031526">
+  <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
+  <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
+</head>
+<body>
+  <header class="hero">
+    <img src="assets/hero.jpg" alt="Vitalis Tower seen from the street in daylight" width="2200" height="1000">
+    <div class="hero-panel">
+      <img class="logo" src="assets/logo-white.png" alt="Vitalis Tower" width="982" height="894">
+      <h1>Discovery Materials</h1>
+      <p>Choose a language, pick what you need and download it.</p>
+      <a class="b hero-cta" href="#build"><span class="tag">For brokers</span>Build your own brochure</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="step" aria-labelledby="h-lang">
+      <div class="step-head"><span class="step-n">01</span><h2 id="h-lang">Choose a language</h2><p>Everything comes in up to four languages.</p></div>
+      <div class="langs" id="langs"></div>
+    </section>
+
+    <section class="step" aria-labelledby="h-docs">
+      <div class="step-head"><span class="step-n">02</span><h2 id="h-docs">Choose what to download</h2><p id="docs-lang"></p></div>
+      <div class="docs" id="docs"></div>
+    </section>
+
+    <section class="step" id="build" aria-labelledby="h-build">
+      <div class="step-head"><span class="step-n">03</span><h2 id="h-build">Build your own brochure</h2><span class="tag">For brokers</span><p>Your photo and details on the last page.</p></div>
+      <div class="build">
+        <form id="bform" novalidate>
+          <fieldset class="f"><legend>Brochure</legend>
+            <div class="seg">
+              <label class="chip"><input type="radio" name="bkind" id="bk-primary" value="primary" checked><span>Primary Brochure</span></label>
+              <label class="chip"><input type="radio" name="bkind" id="bk-fifth" value="fifth"><span>The Fifth Floor Brochure</span></label>
+            </div>
+          </fieldset>
+          <div class="f"><label for="blang">Language</label><select id="blang"></select></div>
+          <div class="f"><span class="f-l" style="font-size:13px;font-weight:700">Your photo</span>
+            <div class="photo">
+              <canvas id="crop" width="536" height="640" aria-label="Photo crop. Drag to reposition."></canvas>
+              <div>
+                <span class="filebtn"><span class="b ghost" id="pick-l">Choose photo</span><input type="file" id="bphoto" accept="image/*" aria-label="Choose photo"></span>
+                <div class="f" style="margin:14px 0 0"><label for="bzoom">Zoom <small>Drag the photo to reposition it.</small></label><input type="range" id="bzoom" min="1" max="3" step="0.01" value="1" disabled></div>
+              </div>
+            </div>
+          </div>
+          <div class="f"><label for="bname">Full name</label><input type="text" id="bname" autocomplete="name" maxlength="60"></div>
+          <div class="f"><label for="brole">Title <small>Optional, for example Sales Executive.</small></label><input type="text" id="brole" autocomplete="organization-title" maxlength="50"></div>
+          <div class="row2">
+            <div class="f"><label for="bcell">Cell number</label><input type="tel" id="bcell" autocomplete="tel" maxlength="24" placeholder="+1 305 000 0000"></div>
+            <div class="f"><label for="bemail">Email</label><input type="email" id="bemail" autocomplete="email" maxlength="60"></div>
+          </div>
+          <fieldset class="f" id="badv" hidden><legend id="badv-l">Heading above your name</legend><div class="seg" id="badv-o"></div></fieldset>
+          <div class="acts"><button class="b" type="submit" id="bgo">Build my brochure</button></div>
+          <p class="status" id="bstatus" role="status"></p>
+          <p class="status" style="margin-top:4px">Your photo and details stay on your device. Nothing is uploaded.</p>
+        </form>
+        <div class="preview">
+          <h3>Last page preview</h3>
+          <svg id="pv" viewBox="548 0 508 668" role="img" aria-label="Preview of the brochure's last page with your details"></svg>
+          <p>The other pages are the same as the standard brochure.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Vitalis Tower · 21291 NE 28th Ave, Aventura, FL 33180</div></footer>
+
+  <script src="assets/manifest.js?v=202612031526" defer></script>
+  <script src="assets/glyphs.js?v=202612031526" defer></script>
+  <script src="assets/engine.js?v=202612031526" defer></script>
+  <script>
+  'use strict';
+  document.addEventListener('DOMContentLoaded', () => {
+  const { $, el, LOCK, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, glyphs, unsupported, drawPreview, buildPdf, V, M } = VT;
+  const PLANS = [
+    ['ground', 'Ground Floor Plan', 'Retail spaces on the ground floor.'],
+    ['fifth', 'Fifth Floor Plan', 'Office lines and unit numbers.'],
+    ['sixth', 'Sixth Floor Plan', 'Office lines and unit numbers.'],
+    ['5th-layout', '5th Floor Proposed Layout', 'The fifth floor with a furnished layout drawn in.'],
+    ['6th-layout', '6th Floor Proposed Layout', 'The sixth floor with a furnished layout drawn in.']
+  ];
+  const state = { lang: 'en' };
+  try { const s = localStorage.getItem('vt-lang'); if (s && LANGS[s]) state.lang = s; } catch (e) {}
+
+  /* ---------- Step 1: language ---------- */
+  function renderLangs() {
+    const box = $('#langs'); box.textContent = '';
+    for (const [k, [nat, en]] of Object.entries(LANGS)) box.append(el('button', { type: 'button', className: 'lang', lang: k, 'aria-pressed': String(k === state.lang), onclick: () => setLang(k) }, el('b', { text: nat }), el('span', { text: en })));
+  }
+  function setLang(k) { state.lang = k; try { localStorage.setItem('vt-lang', k); } catch (e) {} renderLangs(); renderDocs(); $('#blang').value = k; syncBuilder(); }
+
+  /* ---------- Step 2: documents ---------- */
+  // The versions with our own brokers' contact details live on a separate page behind a password.
+  const teamBtn = () => { const a = el('a', { className: 'b ghost', href: 'team/' }); a.innerHTML = LOCK.replace('<svg', '<svg class="lock"'); a.append('With our brokers’ contact details'); return a; };
+  function brochureCard(kind, title, desc) {
+    const L = state.lang, rel = `files/${L}/${kind}.pdf`;
+    return el('article', { className: 'doc' }, el('div', { className: 'doc-thumb' }, el('img', { src: `assets/thumbs/${L}-${kind}.jpg${V}`, alt: `${title} cover`, width: 720, height: 556 })),
+      el('div', {}, el('h3', { text: title }), el('p', { className: 'meta', text: `PDF · ${M.pages[rel]} pages · ${mb(rel)} · ${LANGS[L][0]}` }), el('p', { className: 'desc', text: desc }),
+        el('div', { className: 'acts' }, dlBtn('Download PDF', () => saveUrl(rel + V, fileName(kind, L, '', 'pdf'))), teamBtn(),
+          el('a', { className: 'link', href: '#build', text: 'Brokers: use your own photo and details', onclick: () => { $('#bk-' + kind).checked = true; syncBuilder(); } }))));
+  }
+  function simpleCard(title, meta, desc, thumb, tall, body) {
+    return el('article', { className: 'doc' }, el('div', { className: 'doc-thumb' + (tall ? ' tall' : '') }, el('img', { src: thumb + V, alt: `${title} preview` })),
+      el('div', {}, el('h3', { text: title }), el('p', { className: 'meta', text: meta }), el('p', { className: 'desc', text: desc }), body));
+  }
+  function renderDocs() {
+    const L = state.lang, box = $('#docs'); box.textContent = ''; $('#docs-lang').textContent = `Showing ${LANGS[L][1]} materials.`;
+    box.append(brochureCard('primary', 'Primary Brochure', 'The full building brochure for buyers and investors: the location, building amenities and services, floor plans for the ground, fifth and sixth floors, building details, client testimonials and how to schedule a tour.'));
+    box.append(brochureCard('fifth', 'The Fifth Floor Brochure', 'The fifth-floor offices from 200 sq ft: move-in-ready spaces, what makes the floor special, its floor plan, the shared lounge and conference rooms, building amenities and how to schedule a tour.'));
+    const fl = `files/${L}/flyer.png`;
+    box.append(simpleCard('One-Page Flyer', `Image (PNG) · 1 page · ${mb(fl)} · ${LANGS[L][0]}`, 'The Fifth on a single page. It is an image, so it is easy to send by WhatsApp, text or email.', `assets/thumbs/${L}-flyer.jpg`, true,
+      el('div', { className: 'acts' }, dlBtn('Download image', () => saveUrl(fl + V, fileName('flyer', L, '', 'png'))))));
+    const pl = NAME.presentation[L] ? [L] : ['en', 'es'], pk = pl[0], pr = `files/${pk}/presentation.pdf`;
+    box.append(simpleCard('Presentation', `PDF · ${M.pages[pr]} slides · ${mb(pr)} · ${pl.map(k => LANGS[k][0]).join(' and ')}`, 'The full presentation for meetings and screen shares: project overview, location, market overview, payment schedule, the team and frequently asked questions.', `assets/thumbs/${pk}-presentation.jpg`, false,
+      el('div', {}, pl.length > 1 ? el('p', { className: 'note', text: `The presentation is not available in ${LANGS[L][1]} yet. It comes in English and Spanish.` }) : null,
+        el('div', { className: 'acts' }, pl.map(k => dlBtn(pl.length > 1 ? `Download in ${LANGS[k][1]}` : 'Download PDF', () => saveUrl(`files/${k}/presentation.pdf${V}`, fileName('presentation', k, '', 'pdf'))))))));
+    box.append(simpleCard('Floor Plans', 'PDF · 5 separate plans · English', 'One page per plan. The proposed layouts show an example of how the floor can be furnished.', 'assets/thumbs/plan-5th-layout.jpg', false,
+      el('ul', { className: 'plans' }, PLANS.map(([f, name, d]) => el('li', {}, el('img', { src: `assets/thumbs/plan-${f}.jpg${V}`, alt: '', width: 92 }), el('div', {}, el('b', { text: name }), el('span', { text: `${d} ${mb(`files/plans/${f}.pdf`)}` })),
+        dlBtn('Download', () => saveUrl(`files/plans/${f}.pdf${V}`, `${name} - Vitalis Tower.pdf`)))))));
+  }
+
+  /* ---------- Step 3: build your own (for brokers) ---------- */
+  const B = { img: null, z: 1, ox: .5, oy: .3, male: null };
+  const crop = $('#crop'), cx = crop.getContext('2d'), A = 134 / 160;
+  function cropRect() { const { img, z } = B, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; let cw = iw, ch = iw / A; if (ch > ih) { ch = ih; cw = ih * A; } cw /= z; ch /= z; return { sx: B.ox * (iw - cw), sy: B.oy * (ih - ch), cw, ch, iw, ih }; }
+  function paintCrop() { cx.clearRect(0, 0, 536, 640); if (!B.img) return; const r = cropRect(); cx.drawImage(B.img, r.sx, r.sy, r.cw, r.ch, 0, 0, 536, 640); }
+  const bval = () => ({ kind: $('#bk-fifth').checked ? 'fifth' : 'primary', lang: $('#blang').value, name: $('#bname').value, role: $('#brole').value.trim(), cell: $('#bcell').value.trim(), email: $('#bemail').value.trim(), male: B.male === true });
+  let raf = 0;
+  function syncBuilder() {
+    const v = bval(), t = TXT[v.lang], two = t.adv[0] !== t.adv[1]; $('#badv').hidden = !two;
+    if (two) { const o = $('#badv-o'); if (o.dataset.lang !== v.lang) { o.dataset.lang = v.lang; o.textContent = ''; t.adv.forEach((label, i) => o.append(el('label', { className: 'chip' }, el('input', { type: 'radio', name: 'badv', id: 'badv-' + i, value: String(i), checked: B.male === (i === 1), onchange: () => { B.male = i === 1; syncBuilder(); } }), el('span', { text: label })))); } }
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(async () => { await glyphs(); drawPreview($('#pv'), v.kind, v.lang, v.name || v.cell || v.email || v.role ? v : { ...v, name: 'Your name', cell: '+1 305 000 0000', email: 'you@email.com' }, B.img ? crop.toDataURL('image/jpeg', .85) : null); });
+  }
+  $('#bphoto').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const img = new Image(); img.onload = () => { B.img = img; B.z = 1; B.ox = .5; B.oy = .3; $('#bzoom').value = 1; $('#bzoom').disabled = false; crop.classList.add('has'); $('#pick-l').textContent = 'Change photo'; paintCrop(); syncBuilder(); };
+    img.onerror = () => { $('#bstatus').className = 'status err'; $('#bstatus').textContent = 'That file could not be read as a photo. Try a JPG or PNG.'; }; img.src = URL.createObjectURL(f); });
+  $('#bzoom').addEventListener('input', e => { B.z = +e.target.value; paintCrop(); syncBuilder(); });
+  let drag = null;
+  crop.addEventListener('pointerdown', e => { if (!B.img) return; drag = { x: e.clientX, y: e.clientY, ox: B.ox, oy: B.oy }; crop.setPointerCapture(e.pointerId); });
+  crop.addEventListener('pointermove', e => { if (!drag) return; const r = cropRect(), k = r.cw / crop.getBoundingClientRect().width, cl = v => Math.min(1, Math.max(0, v));
+    if (r.iw - r.cw > 1) B.ox = cl(drag.ox - (e.clientX - drag.x) * k / (r.iw - r.cw)); if (r.ih - r.ch > 1) B.oy = cl(drag.oy - (e.clientY - drag.y) * k / (r.ih - r.ch)); paintCrop(); syncBuilder(); });
+  ['pointerup', 'pointercancel'].forEach(n => crop.addEventListener(n, () => { drag = null; }));
+  ['bname', 'brole', 'bcell', 'bemail', 'blang', 'bk-primary', 'bk-fifth'].forEach(id => $('#' + id).addEventListener('input', syncBuilder));
+  $('#bform').addEventListener('submit', async e => {
+    e.preventDefault(); const v = bval(), st = $('#bstatus'), btn = $('#bgo'), fail = (msg, id) => { st.className = 'status err'; st.textContent = msg; if (id) $('#' + id).focus(); };
+    await glyphs(); const t = TXT[v.lang];
+    if (!B.img) return fail('Add your photo first.', 'bphoto');
+    if (!v.name.trim()) return fail('Enter your full name.', 'bname');
+    if (!v.cell) return fail('Enter your cell number.', 'bcell');
+    if (!/^\S+@\S+\.\S+$/.test(v.email)) return fail('Enter your email address, for example name@company.com.', 'bemail');
+    if (t.adv[0] !== t.adv[1] && B.male === null) return fail(`Choose the heading that goes above your name: ${t.adv[0]} or ${t.adv[1]}.`, 'badv-0');
+    const bad = unsupported(v.name.toLocaleUpperCase(v.lang) + v.role + v.cell + v.email); if (bad.length) return fail(`These characters cannot be printed in the brochure's typeface: ${bad.join(' ')}. Remove them and try again.`);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Building your brochure. This takes a few seconds.';
+    try { const jpeg = new Uint8Array(await (await new Promise(r => crop.toBlob(r, 'image/jpeg', .92))).arrayBuffer()), out = await buildPdf(v.kind, v.lang, v, jpeg);
+      const who = v.name.trim().replace(/\s+/g, ' ').replace(/[\\/:*?"<>|]/g, ''), name = fileName(v.kind, v.lang, who, 'pdf'), url = saveBytes(out, name);
+      st.textContent = 'Your brochure is ready and the download has started. '; st.append(el('a', { href: url, download: name, text: 'Download again' })); }
+    catch (err) { fail('The brochure could not be built. Check your connection and try again.'); console.error(err); }
+    btn.disabled = false;
+  });
+  for (const [k, [nat]] of Object.entries(LANGS)) $('#blang').append(el('option', { value: k, text: nat }));
+  $('#blang').value = state.lang; renderLangs(); renderDocs(); syncBuilder();
+  });
+  </script>
+</body>
+</html>
