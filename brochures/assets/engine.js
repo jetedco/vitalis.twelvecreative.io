@@ -12,7 +12,7 @@
     primary: { en: 'Primary Brochure', es: 'Folleto Principal', pt: 'Folheto Principal', ru: 'Основная брошюра' },
     fifth: { en: 'The Fifth Floor Brochure', es: 'Quinto Piso', pt: '5º Andar', ru: 'Пятый этаж' },
     flyer: { en: 'Flyer The Fifth', es: 'Volante The Fifth', pt: 'Panfleto The Fifth', ru: 'Флаер The Fifth' },
-    presentation: { en: 'Presentation', es: 'Presentación' }
+    presentation: { en: 'Presentation', es: 'Presentación', pt: 'Apresentação', ru: 'Презентация' }
   };
   const fileName = (doc, lang, who, ext) => [NAME[doc][lang], 'Vitalis Tower', who, LANGS[lang][0]].filter(Boolean).join(' - ') + '.' + ext;
   // Wording on the brochure's last page, per language.
