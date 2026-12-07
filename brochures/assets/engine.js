@@ -1,11 +1,14 @@
 'use strict';
-/* Shared by the Discovery Materials page and the team page: names, wording, the last-page engine and saving files. */
+/* Shared by the Discovery Materials page, the build-your-own page and the team page: names, wording, the last-page engine and saving files. */
 (function () {
   const BASE = window.VT_BASE || '', M = window.VT_M, V = '?v=' + M.v;
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v); } kids.flat().forEach(k => k && e.append(k)); return e; };
   const ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>';
   const LOCK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>';
+  const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 4.8"/></svg>';
+  const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  const SHORT = { en: 'English', es: 'Español', pt: 'Português', ru: 'Русский' };   // what the language buttons say
   const LANGS = { en: ['English', 'English'], es: ['Español', 'Spanish'], pt: ['Português (Brasil)', 'Portuguese (Brazil)'], ru: ['Русский', 'Russian'] };
   // File names: in the file's own language, "Vitalis Tower" second, and no two downloads start with the same word.
   const NAME = {
@@ -24,6 +27,13 @@
   };
   const mb = rel => { const b = M.files[rel]; return b >= 1e6 ? (b / 1e6).toFixed(b < 1e7 ? 1 : 0) + ' MB' : Math.round(b / 1e3) + ' KB'; };
   const dlBtn = (label, onclick) => { const b = el('button', { type: 'button', className: 'b', onclick }); b.innerHTML = ICON; b.append(label); return b; };
+
+  /* ---------- The few parts every page is made of: language buttons and one-line rows ---------- */
+  const getLang = () => { try { const s = localStorage.getItem('vt-lang'); if (s && LANGS[s]) return s; } catch (e) {} return 'en'; };
+  const keepLang = k => { try { localStorage.setItem('vt-lang', k); } catch (e) {} };
+  function langBar(box, cur, pick) { box.textContent = ''; for (const k of Object.keys(LANGS)) box.append(el('button', { type: 'button', className: 'lang', lang: k, 'aria-pressed': String(k === cur), text: SHORT[k], onclick: () => pick(k) })); }
+  function row(label, icon, attrs) { const e = el(attrs.href ? 'a' : 'button', Object.assign({ className: 'row' }, attrs.href ? {} : { type: 'button' }, attrs), el('span', { text: label })), i = el('i'); i.innerHTML = icon; e.append(i); return e; }
+  function ticked(r) { const i = r.querySelector('i'), was = i.innerHTML; if (r.classList.contains('done')) return; i.innerHTML = CHECK; r.classList.add('done'); setTimeout(() => { i.innerHTML = was; r.classList.remove('done'); }, 2600); }
 
   /* ---------- Saving files ---------- */
   function saveUrl(url, name) { const a = el('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove(); }
@@ -92,5 +102,5 @@
       for (const [dx, d] of advances(o.str, o.size, o.wt, o.ls).glyphs) if (d) page.drawSvgPath(d, { x: (o.x + dx) * K, y: Y(o.base), scale: o.size * K / 1000, color: col, borderWidth: 0 }); }
     return pdf.save();
   }
-  window.VT = { BASE, M, V, $, el, ICON, LOCK, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf };
+  window.VT = { BASE, M, V, $, el, ICON, LOCK, CHECK, ARROW, SHORT, getLang, keepLang, langBar, row, ticked, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf };
 })();
