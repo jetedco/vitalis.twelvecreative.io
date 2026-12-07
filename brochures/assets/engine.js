@@ -99,6 +99,8 @@
     for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(tw(a, 19, 500, .76), tw(b, 19, 500, .76)); if (!best || m < best[0]) best = [m, a, b]; }
     return [best[1], best[2]];
   }
+  // The presentation takes the same advisor block, smaller, at the bottom left of its last slide, level with the navy contact box.
+  const PLACE = { presentation: { x: 64, y: { en: 606, es: 617, pt: 606, ru: 606 }, s: .8625, tpl: lang => `files/${lang}/presentation.pdf` } };
   function layout(kind, lang, p) {                // positions are page pixels (1056 x 816), the same numbers the brochures were built with
     const top = kind === 'fifth' ? 214 : 200, t = TXT[lang], ops = [];
     const T = (x, base, size, wt, ls, color, str) => { if (str) ops.push({ x, base, size, wt, ls, color, str }); };
@@ -112,7 +114,9 @@
     if (p.role) T(748, top + y[0], fit(p.role, 13, 400, 262, 9), 400, 0, C.role, p.role); else y = [0, y[1] - 14, y[2] - 14];
     T(748, top + y[1], 9, 600, 1.98, C.brown, t.cell); T(800, top + y[1] + 1, fit(p.cell || '', 14, 400, 232, 9), 400, 0, C.body, p.cell);
     T(748, top + y[2], 9, 600, 1.98, C.brown, t.email); T(800, top + y[2] + 1, fit(p.email || '', 14, 400, 232, 8), 400, 0, C.body, p.email);
-    return { top, ops };
+    let photo = { x: 590, y: top, w: 134, h: 160 }; const P = PLACE[kind];
+    if (P) { const py = P.y[lang]; for (const o of ops) { o.x = P.x + (o.x - 590) * P.s; o.base = py + (o.base - top) * P.s; o.size *= P.s; o.ls *= P.s; } photo = { x: P.x, y: py, w: 134 * P.s, h: 160 * P.s }; }
+    return { top, ops, photo };
   }
   const SVGNS = 'http://www.w3.org/2000/svg';
   function drawPreview(svg, kind, lang, p, photoUrl) {
@@ -127,10 +131,10 @@
   async function bytesOf(rel) { if (!cache.has(rel)) { const r = await fetch(BASE + rel + V); if (!r.ok) throw new Error('Could not load ' + rel); cache.set(rel, new Uint8Array(await r.arrayBuffer())); } return cache.get(rel); }
   let libP; const pdfLib = () => libP || (libP = new Promise((res, rej) => { const s = el('script', { src: BASE + 'assets/pdf-lib.min.js' }); s.onload = () => res(window.PDFLib); s.onerror = () => rej(new Error('Could not load the PDF tools')); document.head.append(s); }));
   async function buildPdf(kind, lang, p, jpeg) {
-    const [L, tpl] = await Promise.all([pdfLib(), bytesOf(`tpl/${lang}/${kind}.pdf`), glyphs()]);
+    const P = PLACE[kind], rel = P ? P.tpl(lang) : `tpl/${lang}/${kind}.pdf`, [L, tpl] = await Promise.all([pdfLib(), bytesOf(rel), glyphs()]); if (P) cache.delete(rel);   // the presentation is large: don't keep a copy in memory
     const pdf = await L.PDFDocument.load(tpl, { updateMetadata: false }), pages = pdf.getPages(), page = pages[pages.length - 1], K = .75, Y = v => 612 - v * K;
-    const { top, ops } = layout(kind, lang, p), img = await pdf.embedJpg(jpeg);
-    const bx = 590 * K, bw = 134 * K, bh = 160 * K, by = Y(top + 160), ar = img.width / img.height; let w = bw, h = bh; if (ar > bw / bh) w = bh * ar; else h = bw / ar;
+    const { ops, photo } = layout(kind, lang, p), img = await pdf.embedJpg(jpeg);
+    const bx = photo.x * K, bw = photo.w * K, bh = photo.h * K, by = Y(photo.y + photo.h), ar = img.width / img.height; let w = bw, h = bh; if (ar > bw / bh) w = bh * ar; else h = bw / ar;
     page.pushOperators(L.pushGraphicsState(), L.rectangle(bx, by, bw, bh), L.clip(), L.endPath());
     page.drawImage(img, { x: bx - (w - bw) / 2, y: by - (h - bh) / 2, width: w, height: h });
     page.pushOperators(L.popGraphicsState());

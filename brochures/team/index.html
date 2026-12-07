@@ -13,13 +13,13 @@
   <meta property="og:title" content="Vitalis Tower | In-house Team">
   <meta property="og:description" content="Vitalis Tower brochures for the in-house team.">
   <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/team/">
-  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071209">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071222">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="/images/favicon.png">
-  <link rel="stylesheet" href="../assets/site.css?v=202612071209">
+  <link rel="stylesheet" href="../assets/site.css?v=202612071222">
   <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
@@ -41,13 +41,13 @@
   </main>
 
   <script>window.VT_BASE = '../';</script>
-  <script src="../assets/manifest.js?v=202612071209" defer></script>
-  <script src="../assets/glyphs.js?v=202612071209" defer></script>
-  <script src="../assets/engine.js?v=202612071209" defer></script>
+  <script src="../assets/manifest.js?v=202612071222" defer></script>
+  <script src="../assets/glyphs.js?v=202612071222" defer></script>
+  <script src="../assets/engine.js?v=202612071222" defer></script>
   <script>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
-  const { $, el, ICON, TICK, UI, TXT, BASE, V, presLabel, fileName, bytesOf, buildPdf, langBar, row, ticked, getLang, keepLang } = VT;
+  const { $, el, ICON, TICK, UI, TXT, presLabel, fileName, bytesOf, buildPdf, langBar, row, ticked, getLang, keepLang } = VT;
   let T = null;                                   // the team's details, readable only after the password opens assets/team.bin
   const state = { lang: getLang(), who: null }, t = () => UI[state.lang];
   function words() { const u = t(); $('#h1').textContent = u.team; document.title = u.team + ' | Vitalis Tower'; $('#gpw').placeholder = u.pw; $('#gpw').setAttribute('aria-label', u.pw); $('#ggo').textContent = u.open; $('#g-w').textContent = u.member; $('#g-b').textContent = u.brochures; document.documentElement.lang = state.lang; }
@@ -81,15 +81,13 @@
     $('#who').replaceChildren(...members(L).map(k => { const i = el('i'); i.innerHTML = TICK;
       return el('label', { className: 'row pick' }, el('input', { type: 'radio', name: 'who', id: 'who-' + k, value: k, checked: state.who === k, onchange: () => { state.who = k; st.textContent = ''; } }),
         el('span', {}, el('img', { src: 'data:image/jpeg;base64,' + T.people[k].photo, alt: '', width: 40, height: 40 }), T.people[k].full.split(' ')[0]), i); }));
-    $('#docs').replaceChildren(...[['primary', u.primary], ['fifth', u.fifth]].map(([kind, label]) => { const r = row(label, ICON, { onclick: async () => {
+    $('#docs').replaceChildren(...[['primary', u.primary], ['fifth', u.fifth], ['presentation', presLabel(L)]].map(([kind, label]) => { const r = row(label, ICON, { onclick: async () => {
       const k = state.who; st.className = 'status';
       if (!k) { st.className = 'status err'; st.textContent = u.pickmember; const w = $('#who'); w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); return; }
       r.disabled = true; st.textContent = u.preparing;
       try { const out = await buildPdf(kind, L, person(k, L), photo(k)); VT.deliver(st, out, fileName(kind, L, T.people[k].full, 'pdf'), u.ready, L); ticked(r); }
       catch (e) { st.className = 'status err'; st.textContent = u.failprep; console.error(e); }
       r.disabled = false; } }); return r; }));
-    // The full presentation is the same for everyone, so it downloads straight away, no team member needed.
-    const pr = row(presLabel(L), ICON, { href: `${BASE}files/${L}/presentation.pdf${V}`, download: fileName('presentation', L, '', 'pdf') }); pr.addEventListener('click', () => ticked(pr)); $('#docs').append(pr);
   }
   });
   </script>
