@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F2F2F7">
   <title>In-house Team | Vitalis Tower</title>
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <meta name="description" content="Vitalis Tower brochures for the in-house team.">
@@ -12,44 +13,45 @@
   <meta property="og:title" content="Vitalis Tower | In-house Team">
   <meta property="og:description" content="Vitalis Tower brochures for the in-house team.">
   <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/team/">
-  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071032">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071100">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="/images/favicon.png">
-  <link rel="stylesheet" href="/css/brand.css">
-  <link rel="stylesheet" href="../assets/site.css?v=202612071032">
+  <link rel="stylesheet" href="../assets/site.css?v=202612071100">
   <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
 <body>
   <main class="page">
-    <a class="back" href="../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Discovery Materials</a>
-    <header class="mast"><img src="../assets/logo-black.png" alt="Vitalis Tower" width="982" height="894"><h1>In-house team</h1></header>
+    <a class="back" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg>Discovery Materials</a>
+    <header class="mast"><img src="../assets/logo-black.png" alt="Vitalis Tower" width="982" height="894"><h1 id="h1"></h1></header>
     <form class="gate" id="gate" novalidate>
-      <label class="vh" for="gpw">Password</label><input type="password" id="gpw" placeholder="Password" autocomplete="current-password" autocapitalize="none" spellcheck="false">
-      <button class="b full" type="submit" id="ggo">Open</button>
+      <div class="list"><input type="password" id="gpw" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
+      <button class="b full" type="submit" id="ggo"></button>
       <p class="status" id="gstatus" role="status"></p>
     </form>
     <div id="team" hidden>
       <div class="langs" id="langs" role="group" aria-label="Language"></div>
-      <h2 class="grp" id="g-w">Team member</h2><div class="chips" id="who" role="radiogroup" aria-labelledby="g-w"></div>
-      <h2 class="grp" id="g-b">Brochures</h2><div class="list" id="docs"></div>
+      <h2 class="grp" id="g-w"></h2><div class="list" id="who" role="radiogroup" aria-labelledby="g-w"></div>
+      <h2 class="grp" id="g-b"></h2><div class="list" id="docs"></div>
       <p class="status" id="tstatus" role="status"></p>
     </div>
   </main>
 
   <script>window.VT_BASE = '../';</script>
-  <script src="../assets/manifest.js?v=202612071032" defer></script>
-  <script src="../assets/glyphs.js?v=202612071032" defer></script>
-  <script src="../assets/engine.js?v=202612071032" defer></script>
+  <script src="../assets/manifest.js?v=202612071100" defer></script>
+  <script src="../assets/glyphs.js?v=202612071100" defer></script>
+  <script src="../assets/engine.js?v=202612071100" defer></script>
   <script>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
-  const { $, el, ICON, LANGS, TXT, fileName, bytesOf, buildPdf, langBar, row, ticked, getLang, keepLang } = VT;
+  const { $, el, ICON, TICK, UI, TXT, fileName, bytesOf, buildPdf, langBar, row, ticked, getLang, keepLang } = VT;
   let T = null;                                   // the team's details, readable only after the password opens assets/team.bin
-  const state = { lang: getLang(), who: null };
+  const state = { lang: getLang(), who: null }, t = () => UI[state.lang];
+  function words() { const u = t(); $('#h1').textContent = u.team; document.title = u.team + ' | Vitalis Tower'; $('#gpw').placeholder = u.pw; $('#gpw').setAttribute('aria-label', u.pw); $('#ggo').textContent = u.open; $('#g-w').textContent = u.member; $('#g-b').textContent = u.brochures; document.documentElement.lang = state.lang; }
+  words();
 
   /* ---------- Password ---------- */
   async function unlock(pw) {                     // assets/team.bin = salt (16) + iv (12) + AES-GCM data; the key comes from the password
@@ -61,9 +63,9 @@
   function open(data, pw) { T = data; try { sessionStorage.setItem('vt-team', pw); } catch (e) {} $('#gate').hidden = true; $('#team').hidden = false; setLang(state.lang); }
   $('#gate').addEventListener('submit', async e => {
     e.preventDefault(); const pw = $('#gpw').value, st = $('#gstatus'), btn = $('#ggo');
-    if (!pw.trim()) { st.className = 'status err'; st.textContent = 'Enter the password.'; return; }
-    btn.disabled = true; st.className = 'status'; st.textContent = 'Checking…';
-    try { open(await unlock(pw), pw); } catch (err) { st.className = 'status err'; st.textContent = err && err.message && err.message.startsWith('Could not load') ? 'Could not load. Check your connection.' : 'Wrong password.'; $('#gpw').select(); }
+    if (!pw.trim()) { st.className = 'status err'; st.textContent = t().enterpw; return; }
+    btn.disabled = true; st.className = 'status'; st.textContent = t().checking;
+    try { open(await unlock(pw), pw); } catch (err) { st.className = 'status err'; st.textContent = err && err.message && err.message.startsWith('Could not load') ? t().noload : t().wrong; $('#gpw').select(); }
     btn.disabled = false;
   });
   (async () => { let pw = null; try { pw = sessionStorage.getItem('vt-team'); } catch (e) {} if (pw) { try { open(await unlock(pw), pw); } catch (e) {} } })();
@@ -73,17 +75,18 @@
   const photo = key => Uint8Array.from(atob(T.people[key].photo), c => c.charCodeAt(0));
   window.VT_TEAM = { person, photo };
   const members = L => T.who.primary[L].filter(k => T.who.fifth[L].includes(k));
-  function setLang(k) { state.lang = k; keepLang(k); if (!members(k).includes(state.who)) state.who = null; langBar($('#langs'), k, setLang); render(); }
+  function setLang(k) { state.lang = k; keepLang(k); if (!members(k).includes(state.who)) state.who = null; langBar($('#langs'), k, setLang); words(); render(); }
   function render() {
-    const L = state.lang, st = $('#tstatus'); st.textContent = '';
-    $('#who').replaceChildren(...members(L).map(k => el('label', { className: 'chip person' }, el('input', { type: 'radio', name: 'who', id: 'who-' + k, value: k, checked: state.who === k, onchange: () => { state.who = k; st.textContent = ''; } }),
-      el('span', {}, el('img', { src: 'data:image/jpeg;base64,' + T.people[k].photo, alt: '', width: 40, height: 40 }), T.people[k].full.split(' ')[0]))));
-    $('#docs').replaceChildren(...[['primary', 'Primary Brochure'], ['fifth', 'The Fifth Floor Brochure']].map(([kind, label]) => { const r = row(label, ICON, { onclick: async () => {
+    const L = state.lang, u = t(), st = $('#tstatus'); st.textContent = '';
+    $('#who').replaceChildren(...members(L).map(k => { const i = el('i'); i.innerHTML = TICK;
+      return el('label', { className: 'row pick' }, el('input', { type: 'radio', name: 'who', id: 'who-' + k, value: k, checked: state.who === k, onchange: () => { state.who = k; st.textContent = ''; } }),
+        el('span', {}, el('img', { src: 'data:image/jpeg;base64,' + T.people[k].photo, alt: '', width: 40, height: 40 }), T.people[k].full.split(' ')[0]), i); }));
+    $('#docs').replaceChildren(...[['primary', u.primary], ['fifth', u.fifth]].map(([kind, label]) => { const r = row(label, ICON, { onclick: async () => {
       const k = state.who; st.className = 'status';
-      if (!k) { st.className = 'status err'; st.textContent = 'Choose a team member.'; const w = $('#who'); w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); return; }
-      r.disabled = true; st.textContent = 'Preparing…';
-      try { const out = await buildPdf(kind, L, person(k, L), photo(k)); VT.deliver(st, out, fileName(kind, L, T.people[k].full, 'pdf'), 'Ready.'); ticked(r); }
-      catch (e) { st.className = 'status err'; st.textContent = 'Could not prepare it. Check your connection.'; console.error(e); }
+      if (!k) { st.className = 'status err'; st.textContent = u.pickmember; const w = $('#who'); w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); return; }
+      r.disabled = true; st.textContent = u.preparing;
+      try { const out = await buildPdf(kind, L, person(k, L), photo(k)); VT.deliver(st, out, fileName(kind, L, T.people[k].full, 'pdf'), u.ready, L); ticked(r); }
+      catch (e) { st.className = 'status err'; st.textContent = u.failprep; console.error(e); }
       r.disabled = false; } }); return r; }));
   }
   });
