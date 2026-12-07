@@ -42,6 +42,9 @@
       ehead: 'Выберите заголовок над вашим именем.', echars: 'Эти символы нельзя напечатать: {c}', building: 'Создаём…', ready: 'Готово.', fail: 'Не удалось создать. Проверьте подключение.', again: 'Скачать ещё раз', share: 'Поделиться или сохранить',
       pw: 'Пароль', open: 'Открыть', enterpw: 'Введите пароль.', checking: 'Проверяем…', wrong: 'Неверный пароль.', noload: 'Не удалось загрузить. Проверьте подключение.', member: 'Сотрудник', pickmember: 'Выберите сотрудника.', preparing: 'Готовим…', failprep: 'Не удалось подготовить. Проверьте подключение.' }
   };
+  // "Presentation (36 pages)": the page count comes from the file itself, worded for each language.
+  const pagesWord = (L, n) => L === 'en' ? (n === 1 ? 'page' : 'pages') : L === 'es' || L === 'pt' ? (n === 1 ? 'página' : 'páginas') : (n % 10 === 1 && n % 100 !== 11 ? 'страница' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'страницы' : 'страниц');
+  const presLabel = L => { const n = M.pages[`files/${L}/presentation.pdf`]; return `${UI[L].presentation} (${n} ${pagesWord(L, n)})`; };
   const LANGS = { en: ['English', 'English'], es: ['Español', 'Spanish'], pt: ['Português (Brasil)', 'Portuguese (Brazil)'], ru: ['Русский', 'Russian'] };
   // File names: in the file's own language, "Vitalis Tower" second, and no two downloads start with the same word.
   const NAME = {
@@ -135,5 +138,5 @@
       for (const [dx, d] of advances(o.str, o.size, o.wt, o.ls).glyphs) if (d) page.drawSvgPath(d, { x: (o.x + dx) * K, y: Y(o.base), scale: o.size * K / 1000, color: col, borderWidth: 0 }); }
     return pdf.save();
   }
-  window.VT = { BASE, M, V, $, el, ICON, LOCK, CHECK, ARROW, TICK, SHORT, UI, getLang, keepLang, langBar, row, ticked, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf };
+  window.VT = { BASE, M, V, presLabel, $, el, ICON, LOCK, CHECK, ARROW, TICK, SHORT, UI, getLang, keepLang, langBar, row, ticked, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf };
 })();
