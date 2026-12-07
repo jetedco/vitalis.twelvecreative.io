@@ -13,13 +13,13 @@
   <meta property="og:title" content="Vitalis Tower | In-house Team">
   <meta property="og:description" content="Vitalis Tower brochures for the in-house team.">
   <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/team/">
-  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071222">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071240">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="/images/favicon.png">
-  <link rel="stylesheet" href="../assets/site.css?v=202612071222">
+  <link rel="stylesheet" href="../assets/site.css?v=202612071240">
   <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
@@ -41,13 +41,13 @@
   </main>
 
   <script>window.VT_BASE = '../';</script>
-  <script src="../assets/manifest.js?v=202612071222" defer></script>
-  <script src="../assets/glyphs.js?v=202612071222" defer></script>
-  <script src="../assets/engine.js?v=202612071222" defer></script>
+  <script src="../assets/manifest.js?v=202612071240" defer></script>
+  <script src="../assets/glyphs.js?v=202612071240" defer></script>
+  <script src="../assets/engine.js?v=202612071240" defer></script>
   <script>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
-  const { $, el, ICON, TICK, UI, TXT, presLabel, fileName, bytesOf, buildPdf, langBar, row, ticked, getLang, keepLang } = VT;
+  const { $, el, ICON, TICK, GROUP, UI, TXT, presLabel, fileName, bytesOf, buildPdf, buildTeamPdf, langBar, row, ticked, getLang, keepLang } = VT;
   let T = null;                                   // the team's details, readable only after the password opens assets/team.bin
   const state = { lang: getLang(), who: null }, t = () => UI[state.lang];
   function words() { const u = t(); $('#h1').textContent = u.team; document.title = u.team + ' | Vitalis Tower'; $('#gpw').placeholder = u.pw; $('#gpw').setAttribute('aria-label', u.pw); $('#ggo').textContent = u.open; $('#g-w').textContent = u.member; $('#g-b').textContent = u.brochures; document.documentElement.lang = state.lang; }
@@ -75,17 +75,21 @@
   const photo = key => Uint8Array.from(atob(T.people[key].photo), c => c.charCodeAt(0));
   window.VT_TEAM = { person, photo };
   const members = L => T.who.primary[L].filter(k => T.who.fifth[L].includes(k));
-  function setLang(k) { state.lang = k; keepLang(k); if (!members(k).includes(state.who)) state.who = null; langBar($('#langs'), k, setLang); words(); render(); }
+  function setLang(k) { state.lang = k; keepLang(k); if (state.who !== 'all' && !members(k).includes(state.who)) state.who = null; langBar($('#langs'), k, setLang); words(); render(); }
   function render() {
     const L = state.lang, u = t(), st = $('#tstatus'); st.textContent = '';
     $('#who').replaceChildren(...members(L).map(k => { const i = el('i'); i.innerHTML = TICK;
       return el('label', { className: 'row pick' }, el('input', { type: 'radio', name: 'who', id: 'who-' + k, value: k, checked: state.who === k, onchange: () => { state.who = k; st.textContent = ''; } }),
         el('span', {}, el('img', { src: 'data:image/jpeg;base64,' + T.people[k].photo, alt: '', width: 40, height: 40 }), T.people[k].full.split(' ')[0]), i); }));
+    // "Whole team": all four faces and names on the same last page
+    { const i = el('i'), g = el('b', { className: 'grp-ic' }); i.innerHTML = TICK; g.innerHTML = GROUP;
+      $('#who').append(el('label', { className: 'row pick' }, el('input', { type: 'radio', name: 'who', id: 'who-all', value: 'all', checked: state.who === 'all', onchange: () => { state.who = 'all'; st.textContent = ''; } }), el('span', {}, g, u.allteam), i)); }
     $('#docs').replaceChildren(...[['primary', u.primary], ['fifth', u.fifth], ['presentation', presLabel(L)]].map(([kind, label]) => { const r = row(label, ICON, { onclick: async () => {
       const k = state.who; st.className = 'status';
       if (!k) { st.className = 'status err'; st.textContent = u.pickmember; const w = $('#who'); w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); return; }
       r.disabled = true; st.textContent = u.preparing;
-      try { const out = await buildPdf(kind, L, person(k, L), photo(k)); VT.deliver(st, out, fileName(kind, L, T.people[k].full, 'pdf'), u.ready, L); ticked(r); }
+      try { const all = k === 'all', order = (T.order || members(L)).filter(m => members(L).includes(m)), out = all ? await buildTeamPdf(kind, L, order.map(m => person(m, L)), order.map(photo)) : await buildPdf(kind, L, person(k, L), photo(k));
+        VT.deliver(st, out, fileName(kind, L, all ? u.teamfile : T.people[k].full, 'pdf'), u.ready, L); ticked(r); }
       catch (e) { st.className = 'status err'; st.textContent = u.failprep; console.error(e); }
       r.disabled = false; } }); return r; }));
   }
