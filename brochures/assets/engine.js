@@ -21,32 +21,32 @@
       nope: 'This is not a photo, or it’s too heavy.', size: 'This one is {n} MB.', pick: 'Choose a JPG or PNG under 25 MB.', keep: 'Your current photo is still in place.', smaller: 'Choose a smaller JPG or PNG.', opening: 'Opening…',
       small: 'Small photo. A larger one will print sharper.', drag: 'Drag to reposition.', addphoto: 'Add your photo first.', ename: 'Enter your full name.', ecell: 'Enter your cell number.', eemail: 'Enter your email address.',
       ehead: 'Choose the heading that goes above your name.', echars: 'These characters cannot be printed: {c}', building: 'Building…', ready: 'Ready.', fail: 'Could not build it. Check your connection.', again: 'Download again', share: 'Share or save it',
-      pw: 'Password', open: 'Open', send: 'Send or save', cancel: 'Cancel', enterpw: 'Enter the password.', checking: 'Checking…', wrong: 'Wrong password.', noload: 'Could not load. Check your connection.', member: 'Team member', allteam: 'Whole team', teamfile: 'Sales Team', pickmember: 'Choose a team member.', preparing: 'Preparing…', failprep: 'Could not prepare it. Check your connection.' },
+      pw: 'Password', open: 'Open', send: 'Send or save', cancel: 'Cancel', enterpw: 'Enter the password.', checking: 'Checking…', wrong: 'Wrong password.', noload: 'Could not load. Check your connection.', member: 'Team member', allteam: 'Whole team', teamfile: 'Sales Team', sixgrp: '6% section', sixfile: '6 Percent', pickmember: 'Choose a team member.', preparing: 'Preparing…', failprep: 'Could not prepare it. Check your connection.' },
     es: { brochures: 'Folletos', plans: 'Planos', pro: 'Profesionales inmobiliarios', primary: 'Folleto Principal', fifth: 'Folleto del Quinto Piso', flyer: 'Volante de una página', presentation: 'Presentación',
       ground: 'Plano de Planta Baja', pfifth: 'Plano del Quinto Piso', psixth: 'Plano del Sexto Piso', l5: 'Distribución Propuesta · 5.º Piso', l6: 'Distribución Propuesta · 6.º Piso', team: 'Equipo interno', build: 'Cree su propio folleto',
       photo: 'Foto', choose: 'Elegir foto', change: 'Cambiar foto', name: 'Nombre completo', role: 'Cargo (opcional)', cell: 'Celular', email: 'Correo electrónico', heading: 'Encabezado sobre su nombre', go: 'Crear mi folleto',
       nope: 'Esto no es una foto o pesa demasiado.', size: 'Esta pesa {n} MB.', pick: 'Elija un JPG o PNG de menos de 25 MB.', keep: 'Su foto actual sigue en su lugar.', smaller: 'Elija un JPG o PNG más pequeño.', opening: 'Abriendo…',
       small: 'Foto pequeña. Una más grande se imprimirá más nítida.', drag: 'Arrastre para reubicarla.', addphoto: 'Primero agregue su foto.', ename: 'Escriba su nombre completo.', ecell: 'Escriba su número de celular.', eemail: 'Escriba su correo electrónico.',
       ehead: 'Elija el encabezado que va sobre su nombre.', echars: 'Estos caracteres no se pueden imprimir: {c}', building: 'Creando…', ready: 'Listo.', fail: 'No se pudo crear. Revise su conexión.', again: 'Descargar de nuevo', share: 'Compartir o guardar',
-      pw: 'Contraseña', open: 'Abrir', send: 'Enviar o guardar', cancel: 'Cancelar', enterpw: 'Escriba la contraseña.', checking: 'Verificando…', wrong: 'Contraseña incorrecta.', noload: 'No se pudo cargar. Revise su conexión.', member: 'Miembro del equipo', allteam: 'Todo el equipo', teamfile: 'Equipo de ventas', pickmember: 'Elija un miembro del equipo.', preparing: 'Preparando…', failprep: 'No se pudo preparar. Revise su conexión.' },
+      pw: 'Contraseña', open: 'Abrir', send: 'Enviar o guardar', cancel: 'Cancelar', enterpw: 'Escriba la contraseña.', checking: 'Verificando…', wrong: 'Contraseña incorrecta.', noload: 'No se pudo cargar. Revise su conexión.', member: 'Miembro del equipo', allteam: 'Todo el equipo', teamfile: 'Equipo de ventas', sixgrp: 'Sección 6%', sixfile: '6 por ciento', pickmember: 'Elija un miembro del equipo.', preparing: 'Preparando…', failprep: 'No se pudo preparar. Revise su conexión.' },
     pt: { brochures: 'Folhetos', plans: 'Plantas', pro: 'Profissionais imobiliários', primary: 'Folheto Principal', fifth: 'Folheto do Quinto Andar', flyer: 'Panfleto de uma página', presentation: 'Apresentação',
       ground: 'Planta do Térreo', pfifth: 'Planta do Quinto Andar', psixth: 'Planta do Sexto Andar', l5: 'Layout Proposto · 5º Andar', l6: 'Layout Proposto · 6º Andar', team: 'Equipe interna', build: 'Crie seu próprio folheto',
       photo: 'Foto', choose: 'Escolher foto', change: 'Trocar foto', name: 'Nome completo', role: 'Cargo (opcional)', cell: 'Celular', email: 'E-mail', heading: 'Título acima do seu nome', go: 'Criar meu folheto',
       nope: 'Isto não é uma foto ou o arquivo é pesado demais.', size: 'Este tem {n} MB.', pick: 'Escolha um JPG ou PNG com menos de 25 MB.', keep: 'Sua foto atual continua no lugar.', smaller: 'Escolha um JPG ou PNG menor.', opening: 'Abrindo…',
       small: 'Foto pequena. Uma maior ficará mais nítida na impressão.', drag: 'Arraste para reposicionar.', addphoto: 'Adicione sua foto primeiro.', ename: 'Digite seu nome completo.', ecell: 'Digite seu número de celular.', eemail: 'Digite seu e-mail.',
       ehead: 'Escolha o título que vai acima do seu nome.', echars: 'Estes caracteres não podem ser impressos: {c}', building: 'Criando…', ready: 'Pronto.', fail: 'Não foi possível criar. Verifique sua conexão.', again: 'Baixar novamente', share: 'Compartilhar ou salvar',
-      pw: 'Senha', open: 'Abrir', send: 'Enviar ou salvar', cancel: 'Cancelar', enterpw: 'Digite a senha.', checking: 'Verificando…', wrong: 'Senha incorreta.', noload: 'Não foi possível carregar. Verifique sua conexão.', member: 'Membro da equipe', allteam: 'Toda a equipe', teamfile: 'Equipe de vendas', pickmember: 'Escolha um membro da equipe.', preparing: 'Preparando…', failprep: 'Não foi possível preparar. Verifique sua conexão.' },
+      pw: 'Senha', open: 'Abrir', send: 'Enviar ou salvar', cancel: 'Cancelar', enterpw: 'Digite a senha.', checking: 'Verificando…', wrong: 'Senha incorreta.', noload: 'Não foi possível carregar. Verifique sua conexão.', member: 'Membro da equipe', allteam: 'Toda a equipe', teamfile: 'Equipe de vendas', sixgrp: 'Seção 6%', sixfile: '6 por cento', pickmember: 'Escolha um membro da equipe.', preparing: 'Preparando…', failprep: 'Não foi possível preparar. Verifique sua conexão.' },
     ru: { brochures: 'Брошюры', plans: 'Планы этажей', pro: 'Специалистам по недвижимости', primary: 'Основная брошюра', fifth: 'Брошюра пятого этажа', flyer: 'Одностраничный флаер', presentation: 'Презентация',
       ground: 'План первого этажа', pfifth: 'План пятого этажа', psixth: 'План шестого этажа', l5: 'Предлагаемая планировка · 5-й этаж', l6: 'Предлагаемая планировка · 6-й этаж', team: 'Наша команда', build: 'Создать свою брошюру',
       photo: 'Фото', choose: 'Выбрать фото', change: 'Заменить фото', name: 'Имя и фамилия', role: 'Должность (необязательно)', cell: 'Мобильный телефон', email: 'Эл. почта', heading: 'Заголовок над вашим именем', go: 'Создать брошюру',
       nope: 'Это не фото, или файл слишком большой.', size: 'Размер этого файла — {n} МБ.', pick: 'Выберите JPG или PNG до 25 МБ.', keep: 'Текущее фото осталось на месте.', smaller: 'Выберите JPG или PNG поменьше.', opening: 'Открываем…',
       small: 'Фото маленькое. Более крупное будет чётче при печати.', drag: 'Перетащите, чтобы изменить положение.', addphoto: 'Сначала добавьте фото.', ename: 'Введите имя и фамилию.', ecell: 'Введите номер мобильного телефона.', eemail: 'Введите адрес эл. почты.',
       ehead: 'Выберите заголовок над вашим именем.', echars: 'Эти символы нельзя напечатать: {c}', building: 'Создаём…', ready: 'Готово.', fail: 'Не удалось создать. Проверьте подключение.', again: 'Скачать ещё раз', share: 'Поделиться или сохранить',
-      pw: 'Пароль', open: 'Открыть', send: 'Отправить или сохранить', cancel: 'Отмена', enterpw: 'Введите пароль.', checking: 'Проверяем…', wrong: 'Неверный пароль.', noload: 'Не удалось загрузить. Проверьте подключение.', member: 'Сотрудник', allteam: 'Вся команда', teamfile: 'Отдел продаж', pickmember: 'Выберите сотрудника.', preparing: 'Готовим…', failprep: 'Не удалось подготовить. Проверьте подключение.' }
+      pw: 'Пароль', open: 'Открыть', send: 'Отправить или сохранить', cancel: 'Отмена', enterpw: 'Введите пароль.', checking: 'Проверяем…', wrong: 'Неверный пароль.', noload: 'Не удалось загрузить. Проверьте подключение.', member: 'Сотрудник', allteam: 'Вся команда', teamfile: 'Отдел продаж', sixgrp: 'Раздел 6%', sixfile: '6 процентов', pickmember: 'Выберите сотрудника.', preparing: 'Готовим…', failprep: 'Не удалось подготовить. Проверьте подключение.' }
   };
   // "Presentation (36 pages)": the page count comes from the file itself, worded for each language.
   const pagesWord = (L, n) => L === 'en' ? (n === 1 ? 'page' : 'pages') : L === 'es' || L === 'pt' ? (n === 1 ? 'página' : 'páginas') : (n % 10 === 1 && n % 100 !== 11 ? 'страница' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'страницы' : 'страниц');
-  const presLabel = L => { const n = M.pages[`files/${L}/presentation.pdf`]; return `${UI[L].presentation} (${n} ${pagesWord(L, n)})`; };
+  const presLabel = (L, more = 0) => { const n = M.pages[`files/${L}/presentation.pdf`] + more; return `${UI[L].presentation} (${n} ${pagesWord(L, n)})`; };
   const LANGS = { en: ['English', 'English'], es: ['Español', 'Spanish'], pt: ['Português (Brasil)', 'Portuguese (Brazil)'], ru: ['Русский', 'Russian'] };
   // File names: in the file's own language, "Vitalis Tower" second, and no two downloads start with the same word.
   const NAME = {
@@ -199,11 +199,13 @@
     const P = PLACE[kind], rel = P ? P.tpl(lang) : `tpl/${lang}/${kind}.pdf`, [L, tpl] = await Promise.all([pdfLib(), bytesOf(rel), glyphs()]); if (P) cache.delete(rel);   // the presentation is large: don't keep a copy in memory
     return [L, await L.PDFDocument.load(tpl, { updateMetadata: false })];
   }
-  async function buildPdf(kind, lang, p, jpeg) {
+  // extra: a one-page PDF to slip in as the second-to-last page (the 6% broker commission page)
+  async function slip(L, pdf, extra) { if (!extra) return; const [pg] = await pdf.copyPages(await L.PDFDocument.load(extra), [0]); pdf.insertPage(pdf.getPageCount() - 1, pg); }
+  async function buildPdf(kind, lang, p, jpeg, extra) {
     const [L, pdf] = await openTpl(kind, lang), pages = pdf.getPages(), { ops, photo } = layout(kind, lang, p);
-    await paint(L, pdf, pages[pages.length - 1], ops, [photo], [jpeg]); return pdf.save();
+    await paint(L, pdf, pages[pages.length - 1], ops, [photo], [jpeg]); await slip(L, pdf, extra); return pdf.save();
   }
-  async function buildTeamPdf(kind, lang, people, jpegs) {
+  async function buildTeamPdf(kind, lang, people, jpegs, extra) {
     const [L, pdf] = await openTpl(kind, lang);
     if (!PLACE[kind]) {                             // brochures: the last page is swapped for the one laid out for four people
       const n = pdf.getPageCount(), old = pdf.getPage(n - 1), xo = pg => { const r = pg.node.Resources(), d = r && r.lookupMaybe(L.PDFName.of('XObject'), L.PDFDict); return d ? d.entries().map(e => e[1]).filter(v => v instanceof L.PDFRef) : []; };
@@ -213,7 +215,7 @@
       pdf.removePage(n - 1); dead.forEach(r => pdf.context.delete(r)); pdf.addPage(page);      // the old last page's own pictures go too, so the file does not grow
     }
     const pages = pdf.getPages(), { ops, photos } = teamLayout(kind, lang, people);
-    await paint(L, pdf, pages[pages.length - 1], ops, photos, jpegs); return pdf.save();
+    await paint(L, pdf, pages[pages.length - 1], ops, photos, jpegs); await slip(L, pdf, extra); return pdf.save();
   }
   window.VT = { BASE, M, V, presLabel, $, el, ICON, LOCK, CHECK, ARROW, TICK, SHORT, UI, getLang, keepLang, langBar, row, ticked, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf, buildTeamPdf, GROUP, SHEET, sheet, fetchFile };
 })();
