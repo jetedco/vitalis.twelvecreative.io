@@ -4,11 +4,44 @@
   const BASE = window.VT_BASE || '', M = window.VT_M, V = '?v=' + M.v;
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v); } kids.flat().forEach(k => k && e.append(k)); return e; };
-  const ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>';
-  const LOCK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>';
-  const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 4.8"/></svg>';
-  const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  const SV = (d, w = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = SV('<circle cx="12" cy="12" r="9.6"/><path d="M12 7.4v8.4M8.4 12.4 12 16l3.6-3.6"/>');                      // download
+  const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="currentColor"/><path d="M7.4 12.4l3.1 3.1 6.1-6.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ARROW = SV('<path d="M9 5.5 15.5 12 9 18.5"/>', 2.2);                                                                // chevron
+  const LOCK = SV('<rect x="5.5" y="10.5" width="13" height="9.5" rx="2.4"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5"/>');
+  const TICK = SV('<path d="M5 12.6l4.6 4.6L19 7.4"/>', 2.4);
   const SHORT = { en: 'English', es: 'Español', pt: 'Português', ru: 'Русский' };   // what the language buttons say
+  // Everything the pages say, in the language of the chosen tab.
+  const UI = {
+    en: { brochures: 'Brochures', plans: 'Floor Plans', pro: 'Professionals', primary: 'Primary Brochure', fifth: 'The Fifth Floor Brochure', flyer: 'One-Page Flyer', presentation: 'Presentation',
+      ground: 'Ground Floor Plan', pfifth: 'Fifth Floor Plan', psixth: 'Sixth Floor Plan', l5: '5th Floor Proposed Layout', l6: '6th Floor Proposed Layout', team: 'In-house team', build: 'Build your own brochure',
+      photo: 'Photo', choose: 'Choose photo', change: 'Change photo', name: 'Full name', role: 'Title (optional)', cell: 'Cell number', email: 'Email', heading: 'Heading above your name', go: 'Build my brochure',
+      nope: 'This is not a photo, or it’s too heavy.', size: 'This one is {n} MB.', pick: 'Choose a JPG or PNG under 25 MB.', keep: 'Your current photo is still in place.', smaller: 'Choose a smaller JPG or PNG.', opening: 'Opening…',
+      small: 'Small photo. A larger one will print sharper.', drag: 'Drag to reposition.', addphoto: 'Add your photo first.', ename: 'Enter your full name.', ecell: 'Enter your cell number.', eemail: 'Enter your email address.',
+      ehead: 'Choose the heading that goes above your name.', echars: 'These characters cannot be printed: {c}', building: 'Building…', ready: 'Ready.', fail: 'Could not build it. Check your connection.', again: 'Download again', share: 'Share or save it',
+      pw: 'Password', open: 'Open', enterpw: 'Enter the password.', checking: 'Checking…', wrong: 'Wrong password.', noload: 'Could not load. Check your connection.', member: 'Team member', pickmember: 'Choose a team member.', preparing: 'Preparing…', failprep: 'Could not prepare it. Check your connection.' },
+    es: { brochures: 'Folletos', plans: 'Planos', pro: 'Profesionales', primary: 'Folleto Principal', fifth: 'Folleto del Quinto Piso', flyer: 'Volante de una página', presentation: 'Presentación',
+      ground: 'Plano de Planta Baja', pfifth: 'Plano del Quinto Piso', psixth: 'Plano del Sexto Piso', l5: 'Distribución Propuesta · 5.º Piso', l6: 'Distribución Propuesta · 6.º Piso', team: 'Equipo interno', build: 'Cree su propio folleto',
+      photo: 'Foto', choose: 'Elegir foto', change: 'Cambiar foto', name: 'Nombre completo', role: 'Cargo (opcional)', cell: 'Celular', email: 'Correo electrónico', heading: 'Encabezado sobre su nombre', go: 'Crear mi folleto',
+      nope: 'Esto no es una foto o pesa demasiado.', size: 'Esta pesa {n} MB.', pick: 'Elija un JPG o PNG de menos de 25 MB.', keep: 'Su foto actual sigue en su lugar.', smaller: 'Elija un JPG o PNG más pequeño.', opening: 'Abriendo…',
+      small: 'Foto pequeña. Una más grande se imprimirá más nítida.', drag: 'Arrastre para reubicarla.', addphoto: 'Primero agregue su foto.', ename: 'Escriba su nombre completo.', ecell: 'Escriba su número de celular.', eemail: 'Escriba su correo electrónico.',
+      ehead: 'Elija el encabezado que va sobre su nombre.', echars: 'Estos caracteres no se pueden imprimir: {c}', building: 'Creando…', ready: 'Listo.', fail: 'No se pudo crear. Revise su conexión.', again: 'Descargar de nuevo', share: 'Compartir o guardar',
+      pw: 'Contraseña', open: 'Abrir', enterpw: 'Escriba la contraseña.', checking: 'Verificando…', wrong: 'Contraseña incorrecta.', noload: 'No se pudo cargar. Revise su conexión.', member: 'Miembro del equipo', pickmember: 'Elija un miembro del equipo.', preparing: 'Preparando…', failprep: 'No se pudo preparar. Revise su conexión.' },
+    pt: { brochures: 'Folhetos', plans: 'Plantas', pro: 'Profissionais', primary: 'Folheto Principal', fifth: 'Folheto do Quinto Andar', flyer: 'Panfleto de uma página', presentation: 'Apresentação',
+      ground: 'Planta do Térreo', pfifth: 'Planta do Quinto Andar', psixth: 'Planta do Sexto Andar', l5: 'Layout Proposto · 5º Andar', l6: 'Layout Proposto · 6º Andar', team: 'Equipe interna', build: 'Crie seu próprio folheto',
+      photo: 'Foto', choose: 'Escolher foto', change: 'Trocar foto', name: 'Nome completo', role: 'Cargo (opcional)', cell: 'Celular', email: 'E-mail', heading: 'Título acima do seu nome', go: 'Criar meu folheto',
+      nope: 'Isto não é uma foto ou o arquivo é pesado demais.', size: 'Este tem {n} MB.', pick: 'Escolha um JPG ou PNG com menos de 25 MB.', keep: 'Sua foto atual continua no lugar.', smaller: 'Escolha um JPG ou PNG menor.', opening: 'Abrindo…',
+      small: 'Foto pequena. Uma maior ficará mais nítida na impressão.', drag: 'Arraste para reposicionar.', addphoto: 'Adicione sua foto primeiro.', ename: 'Digite seu nome completo.', ecell: 'Digite seu número de celular.', eemail: 'Digite seu e-mail.',
+      ehead: 'Escolha o título que vai acima do seu nome.', echars: 'Estes caracteres não podem ser impressos: {c}', building: 'Criando…', ready: 'Pronto.', fail: 'Não foi possível criar. Verifique sua conexão.', again: 'Baixar novamente', share: 'Compartilhar ou salvar',
+      pw: 'Senha', open: 'Abrir', enterpw: 'Digite a senha.', checking: 'Verificando…', wrong: 'Senha incorreta.', noload: 'Não foi possível carregar. Verifique sua conexão.', member: 'Membro da equipe', pickmember: 'Escolha um membro da equipe.', preparing: 'Preparando…', failprep: 'Não foi possível preparar. Verifique sua conexão.' },
+    ru: { brochures: 'Брошюры', plans: 'Планы этажей', pro: 'Профессионалам', primary: 'Основная брошюра', fifth: 'Брошюра пятого этажа', flyer: 'Одностраничный флаер', presentation: 'Презентация',
+      ground: 'План первого этажа', pfifth: 'План пятого этажа', psixth: 'План шестого этажа', l5: 'Предлагаемая планировка · 5-й этаж', l6: 'Предлагаемая планировка · 6-й этаж', team: 'Наша команда', build: 'Создать свою брошюру',
+      photo: 'Фото', choose: 'Выбрать фото', change: 'Заменить фото', name: 'Имя и фамилия', role: 'Должность (необязательно)', cell: 'Мобильный телефон', email: 'Эл. почта', heading: 'Заголовок над вашим именем', go: 'Создать брошюру',
+      nope: 'Это не фото, или файл слишком большой.', size: 'Размер этого файла — {n} МБ.', pick: 'Выберите JPG или PNG до 25 МБ.', keep: 'Текущее фото осталось на месте.', smaller: 'Выберите JPG или PNG поменьше.', opening: 'Открываем…',
+      small: 'Фото маленькое. Более крупное будет чётче при печати.', drag: 'Перетащите, чтобы изменить положение.', addphoto: 'Сначала добавьте фото.', ename: 'Введите имя и фамилию.', ecell: 'Введите номер мобильного телефона.', eemail: 'Введите адрес эл. почты.',
+      ehead: 'Выберите заголовок над вашим именем.', echars: 'Эти символы нельзя напечатать: {c}', building: 'Создаём…', ready: 'Готово.', fail: 'Не удалось создать. Проверьте подключение.', again: 'Скачать ещё раз', share: 'Поделиться или сохранить',
+      pw: 'Пароль', open: 'Открыть', enterpw: 'Введите пароль.', checking: 'Проверяем…', wrong: 'Неверный пароль.', noload: 'Не удалось загрузить. Проверьте подключение.', member: 'Сотрудник', pickmember: 'Выберите сотрудника.', preparing: 'Готовим…', failprep: 'Не удалось подготовить. Проверьте подключение.' }
+  };
   const LANGS = { en: ['English', 'English'], es: ['Español', 'Spanish'], pt: ['Português (Brasil)', 'Portuguese (Brazil)'], ru: ['Русский', 'Russian'] };
   // File names: in the file's own language, "Vitalis Tower" second, and no two downloads start with the same word.
   const NAME = {
@@ -31,7 +64,7 @@
   /* ---------- The few parts every page is made of: language buttons and one-line rows ---------- */
   const getLang = () => { try { const s = localStorage.getItem('vt-lang'); if (s && LANGS[s]) return s; } catch (e) {} return 'en'; };
   const keepLang = k => { try { localStorage.setItem('vt-lang', k); } catch (e) {} };
-  function langBar(box, cur, pick) { box.textContent = ''; for (const k of Object.keys(LANGS)) box.append(el('button', { type: 'button', className: 'lang', lang: k, 'aria-pressed': String(k === cur), text: SHORT[k], onclick: () => pick(k) })); }
+  function langBar(box, cur, pick) { document.documentElement.lang = cur; box.textContent = ''; for (const k of Object.keys(LANGS)) box.append(el('button', { type: 'button', className: 'lang', lang: k, 'aria-pressed': String(k === cur), text: SHORT[k], onclick: () => pick(k) })); }
   function row(label, icon, attrs) { const e = el(attrs.href ? 'a' : 'button', Object.assign({ className: 'row' }, attrs.href ? {} : { type: 'button' }, attrs), el('span', { text: label })), i = el('i'); i.innerHTML = icon; e.append(i); return e; }
   function ticked(r) { const i = r.querySelector('i'), was = i.innerHTML; if (r.classList.contains('done')) return; i.innerHTML = CHECK; r.classList.add('done'); setTimeout(() => { i.innerHTML = was; r.classList.remove('done'); }, 2600); }
 
@@ -40,10 +73,10 @@
   function saveBytes(bytes, name) { const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })); saveUrl(url, name); setTimeout(() => URL.revokeObjectURL(url), 10 * 60 * 1000); return url; }
 
   // After a brochure is built: start the download, leave a way to get it again, and on phones offer the share sheet (Save to Files, WhatsApp, Messages).
-  function deliver(statusEl, bytes, name, msg) {
-    const url = saveBytes(bytes, name); statusEl.className = 'status'; statusEl.textContent = msg + ' '; statusEl.append(el('a', { href: url, download: name, text: 'Download again' }));
+  function deliver(statusEl, bytes, name, msg, lang) { const t = UI[lang] || UI.en;
+    const url = saveBytes(bytes, name); statusEl.className = 'status'; statusEl.textContent = msg + ' '; statusEl.append(el('a', { href: url, download: name, text: t.again }));
     try { const file = new File([bytes], name, { type: 'application/pdf' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) statusEl.append(' · ', el('button', { type: 'button', className: 'linkbtn', text: 'Share or save it', onclick: () => navigator.share({ files: [file], title: name }).catch(() => {}) })); } catch (e) {}
+      if (navigator.canShare && navigator.canShare({ files: [file] })) statusEl.append(' · ', el('button', { type: 'button', className: 'linkbtn', text: t.share, onclick: () => navigator.share({ files: [file], title: name }).catch(() => {}) })); } catch (e) {}
   }
 
   /* ---------- Last-page engine: one layout, drawn as the preview (SVG) and into the PDF ---------- */
@@ -84,7 +117,7 @@
     svg.textContent = '';
     svg.append(s('image', { href: `${BASE}assets/last/${lang}-${kind}.jpg${V}`, x: 0, y: 0, width: 1056, height: 816 }));
     if (photoUrl) svg.append(s('image', { href: photoUrl, x: 590, y: top, width: 134, height: 160, preserveAspectRatio: 'xMidYMid slice' }));
-    else { svg.append(s('rect', { x: 590.5, y: top + .5, width: 133, height: 159, fill: '#EFE9DC', stroke: '#C9BFA9', 'stroke-dasharray': '4 4' })); const tx = s('text', { x: 657, y: top + 84, 'text-anchor': 'middle', 'font-size': 11, 'font-family': 'Montserrat, Arial, sans-serif', fill: '#8A8C92' }); tx.textContent = 'Your photo'; svg.append(tx); }
+    else { svg.append(s('rect', { x: 590.5, y: top + .5, width: 133, height: 159, fill: '#EFE9DC', stroke: '#C9BFA9', 'stroke-dasharray': '4 4' })); const tx = s('text', { x: 657, y: top + 84, 'text-anchor': 'middle', 'font-size': 11, 'font-family': '-apple-system, system-ui, Helvetica, Arial, sans-serif', fill: '#8A8C92' }); tx.textContent = UI[lang].photo; svg.append(tx); }
     for (const o of ops) for (const [dx, d] of advances(o.str, o.size, o.wt, o.ls).glyphs) if (d) svg.append(s('path', { d, fill: o.color, transform: `translate(${(o.x + dx).toFixed(2)} ${o.base}) scale(${o.size / 1000})` }));
   }
   const cache = new Map();
@@ -102,5 +135,5 @@
       for (const [dx, d] of advances(o.str, o.size, o.wt, o.ls).glyphs) if (d) page.drawSvgPath(d, { x: (o.x + dx) * K, y: Y(o.base), scale: o.size * K / 1000, color: col, borderWidth: 0 }); }
     return pdf.save();
   }
-  window.VT = { BASE, M, V, $, el, ICON, LOCK, CHECK, ARROW, SHORT, getLang, keepLang, langBar, row, ticked, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf };
+  window.VT = { BASE, M, V, $, el, ICON, LOCK, CHECK, ARROW, TICK, SHORT, UI, getLang, keepLang, langBar, row, ticked, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf };
 })();

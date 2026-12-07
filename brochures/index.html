@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F2F2F7">
   <title>Discovery Materials | Vitalis Tower</title>
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <meta name="description" content="Brochures, floor plans, flyer and presentation for Vitalis Tower in Aventura, in English, Spanish, Portuguese and Russian.">
@@ -12,14 +13,13 @@
   <meta property="og:title" content="Vitalis Tower | Discovery Materials">
   <meta property="og:description" content="Brochures, floor plans, flyer and presentation for Vitalis Tower in Aventura, in English, Spanish, Portuguese and Russian.">
   <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/">
-  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071032">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071100">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="/images/favicon.png">
-  <link rel="stylesheet" href="/css/brand.css">
-  <link rel="stylesheet" href="assets/site.css?v=202612071032">
+  <link rel="stylesheet" href="assets/site.css?v=202612071100">
   <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
@@ -28,28 +28,29 @@
   <main class="page">
     <header class="mast"><img src="assets/logo-black.png" alt="Vitalis Tower" width="982" height="894"><h1>Discovery Materials</h1></header>
     <div class="langs" id="langs" role="group" aria-label="Language"></div>
-    <h2 class="grp" id="g-b">Brochures</h2><nav class="list" id="brochures" aria-labelledby="g-b"></nav>
-    <h2 class="grp" id="g-p">Floor plans</h2><nav class="list" id="plans" aria-labelledby="g-p"></nav>
-    <h2 class="grp" id="g-x">Professionals</h2><nav class="list" id="pro" aria-labelledby="g-x"></nav>
+    <h2 class="grp" id="g-b"></h2><nav class="list" id="brochures" aria-labelledby="g-b"></nav>
+    <h2 class="grp" id="g-p"></h2><nav class="list" id="plans" aria-labelledby="g-p"></nav>
+    <h2 class="grp" id="g-x"></h2><nav class="list" id="pro" aria-labelledby="g-x"></nav>
   </main>
 
-  <script src="assets/manifest.js?v=202612071032" defer></script>
-  <script src="assets/engine.js?v=202612071032" defer></script>
+  <script src="assets/manifest.js?v=202612071100" defer></script>
+  <script src="assets/engine.js?v=202612071100" defer></script>
   <script>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
-  const { $, ICON, LOCK, ARROW, LANGS, fileName, langBar, row, ticked, getLang, keepLang, V, M } = VT;
-  const DOCS = [['primary', 'Primary Brochure', 'pdf'], ['fifth', 'The Fifth Floor Brochure', 'pdf'], ['flyer', 'One-Page Flyer', 'png'], ['presentation', 'Presentation', 'pdf']];
-  const PLANS = [['ground', 'Ground Floor Plan'], ['fifth', 'Fifth Floor Plan'], ['sixth', 'Sixth Floor Plan'], ['5th-layout', '5th Floor Proposed Layout'], ['6th-layout', '6th Floor Proposed Layout']];
-  // One tap on a row downloads that file in the chosen language.
+  const { $, ICON, LOCK, ARROW, UI, fileName, langBar, row, ticked, getLang, keepLang, V, M } = VT;
+  const DOCS = [['primary', 'pdf'], ['fifth', 'pdf'], ['flyer', 'png'], ['presentation', 'pdf']];
+  const PLANS = [['ground', 'ground'], ['fifth', 'pfifth'], ['sixth', 'psixth'], ['5th-layout', 'l5'], ['6th-layout', 'l6']];
+  // One tap on a row downloads that file in the chosen language. The rows themselves read in that language too.
   const file = (label, href, name) => { const r = row(label, ICON, { href: href + V, download: name }); r.addEventListener('click', () => ticked(r)); return r; };
+  const nav = (label, href, lead) => { const r = row(label, ARROW, { href }); r.classList.add('nav'); if (lead) r.firstChild.insertAdjacentHTML('afterbegin', lead); return r; };
   function render(L) {
-    document.documentElement.dataset.lang = L; langBar($('#langs'), L, k => { keepLang(k); render(k); });
-    $('#brochures').replaceChildren(...DOCS.map(([k, label, ext]) => file(label, `files/${L}/${k}.${ext}`, fileName(k, L, '', ext))));
-    $('#plans').replaceChildren(...PLANS.map(([k, label]) => file(label, `files/plans/${L}/${k}.pdf`, `${M.plans[L][k]}.pdf`)));
+    const t = UI[L]; langBar($('#langs'), L, k => { keepLang(k); render(k); });
+    $('#g-b').textContent = t.brochures; $('#g-p').textContent = t.plans; $('#g-x').textContent = t.pro;
+    $('#brochures').replaceChildren(...DOCS.map(([k, ext]) => file(t[k], `files/${L}/${k}.${ext}`, fileName(k, L, '', ext))));
+    $('#plans').replaceChildren(...PLANS.map(([k, key]) => file(t[key], `files/plans/${L}/${k}.pdf`, `${M.plans[L][k]}.pdf`)));
+    $('#pro').replaceChildren(nav(t.team, 'team/', LOCK), nav(t.build, 'build/'));
   }
-  const team = row('In-house team', LOCK, { href: 'team/' }), build = row('Build your own brochure', ARROW, { href: 'build/' }); team.classList.add('quiet'); build.classList.add('quiet');
-  $('#pro').append(team, build);
   render(getLang());
   });
   </script>
