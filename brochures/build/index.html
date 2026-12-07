@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Build Your Own Brochure | Vitalis Tower</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="description" content="Add your photo and contact details to a Vitalis Tower brochure.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vitalis Tower">
+  <meta property="og:title" content="Vitalis Tower | Build Your Own Brochure">
+  <meta property="og:description" content="Add your photo and contact details to a Vitalis Tower brochure.">
+  <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/build/">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071032">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="stylesheet" href="/css/brand.css">
+  <link rel="stylesheet" href="../assets/site.css?v=202612071032">
+  <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
+  <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
+</head>
+<body>
+  <main class="page wide">
+    <a class="back" href="../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Discovery Materials</a>
+    <header class="mast"><img src="../assets/logo-black.png" alt="Vitalis Tower" width="982" height="894"><h1>Build your own brochure</h1></header>
+    <div class="build">
+      <form id="bform" novalidate>
+        <div class="f"><div class="langs" id="langs" role="group" aria-label="Language"></div></div>
+        <fieldset class="f"><legend class="vh">Brochure</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="bkind" id="bk-primary" value="primary" checked><span>Primary Brochure</span></label>
+            <label class="chip"><input type="radio" name="bkind" id="bk-fifth" value="fifth"><span>The Fifth Floor Brochure</span></label>
+          </div>
+        </fieldset>
+        <div class="f"><span class="f-l">Photo</span>
+          <div class="photo">
+            <canvas id="crop" width="536" height="640" aria-label="Photo crop. Drag to reposition."></canvas>
+            <div>
+              <span class="filebtn"><span class="b ghost" id="pick-l">Choose photo</span><input type="file" id="bphoto" accept="image/*" aria-label="Choose photo" aria-describedby="pstatus"></span>
+              <p class="pstatus" id="pstatus" role="alert"></p>
+              <label class="vh" for="bzoom">Zoom</label><input type="range" id="bzoom" min="1" max="3" step="0.01" value="1" disabled>
+            </div>
+          </div>
+        </div>
+        <div class="f"><label class="vh" for="bname">Full name</label><input type="text" id="bname" autocomplete="name" maxlength="60" placeholder="Full name"></div>
+        <div class="f"><label class="vh" for="brole">Title (optional)</label><input type="text" id="brole" autocomplete="organization-title" maxlength="50" placeholder="Title (optional)"></div>
+        <div class="f"><label class="vh" for="bcell">Cell number</label><input type="tel" id="bcell" autocomplete="tel" maxlength="24" placeholder="Cell number"></div>
+        <div class="f"><label class="vh" for="bemail">Email</label><input type="email" id="bemail" autocomplete="email" maxlength="60" placeholder="Email"></div>
+        <fieldset class="f" id="badv" hidden><legend id="badv-l">Heading above your name</legend><div class="chips" id="badv-o"></div></fieldset>
+        <button class="b full" type="submit" id="bgo">Build my brochure</button>
+        <p class="status" id="bstatus" role="status"></p>
+      </form>
+      <div class="preview"><svg id="pv" viewBox="548 0 508 668" role="img" aria-label="Preview of the brochure's last page with your details"></svg></div>
+    </div>
+  </main>
+
+  <script>window.VT_BASE = '../';</script>
+  <script src="../assets/manifest.js?v=202612071032" defer></script>
+  <script src="../assets/glyphs.js?v=202612071032" defer></script>
+  <script src="../assets/engine.js?v=202612071032" defer></script>
+  <script>
+  'use strict';
+  document.addEventListener('DOMContentLoaded', () => {
+  const { $, el, LANGS, TXT, fileName, glyphs, unsupported, drawPreview, buildPdf, langBar, getLang, keepLang } = VT;
+  const state = { lang: getLang() };
+  const setLang = k => { state.lang = k; keepLang(k); langBar($('#langs'), k, setLang); syncBuilder(); };
+  const B = { img: null, z: 1, ox: .5, oy: .3, male: null };
+  const crop = $('#crop'), cx = crop.getContext('2d'), A = 134 / 160;
+  function cropRect() { const { img, z } = B, iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; let cw = iw, ch = iw / A; if (ch > ih) { ch = ih; cw = ih * A; } cw /= z; ch /= z; return { sx: B.ox * (iw - cw), sy: B.oy * (ih - ch), cw, ch, iw, ih }; }
+  function paintCrop() { cx.clearRect(0, 0, 536, 640); if (!B.img) return; const r = cropRect(); cx.drawImage(B.img, r.sx, r.sy, r.cw, r.ch, 0, 0, 536, 640); }
+  const bval = () => ({ kind: $('#bk-fifth').checked ? 'fifth' : 'primary', lang: state.lang, name: $('#bname').value, role: $('#brole').value.trim(), cell: $('#bcell').value.trim(), email: $('#bemail').value.trim(), male: B.male === true });
+  let raf = 0;
+  function syncBuilder() {
+    const v = bval(), t = TXT[v.lang], two = t.adv[0] !== t.adv[1]; $('#badv').hidden = !two;
+    if (two) { const o = $('#badv-o'); if (o.dataset.lang !== v.lang) { o.dataset.lang = v.lang; o.textContent = ''; t.adv.forEach((label, i) => o.append(el('label', { className: 'chip' }, el('input', { type: 'radio', name: 'badv', id: 'badv-' + i, value: String(i), checked: B.male === (i === 1), onchange: () => { B.male = i === 1; syncBuilder(); } }), el('span', { text: label })))); } }
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(async () => { await glyphs(); drawPreview($('#pv'), v.kind, v.lang, v.name || v.cell || v.email || v.role ? v : { ...v, name: 'Your name', cell: '+1 305 000 0000', email: 'you@email.com' }, B.img ? crop.toDataURL('image/jpeg', .85) : null); });
+  }
+  // Anything wrong with the photo is said right beside the photo box.
+  const MAXMB = 25, NOPE = 'This is not a photo, or it’s too heavy.', pstat = (msg, err) => { const p = $('#pstatus'); p.textContent = msg; p.className = 'pstatus' + (err ? ' err' : ''); };
+  $('#bphoto').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return; const mbs = f.size / 1048576, keep = B.img ? ' Your current photo is still in place.' : '';
+    if (mbs > MAXMB) { pstat(`${NOPE} This one is ${mbs.toFixed(0)} MB. Choose a JPG or PNG under ${MAXMB} MB.${keep}`, true); e.target.value = ''; return; }
+    if (f.type && !f.type.startsWith('image/')) { pstat(`${NOPE} Choose a JPG or PNG under ${MAXMB} MB.${keep}`, true); e.target.value = ''; return; }
+    pstat('Opening…'); const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      try { const was = B.img; B.img = img; B.z = 1; B.ox = .5; B.oy = .3; paintCrop(); crop.toDataURL('image/jpeg', .5); if (was && was.src.startsWith('blob:')) URL.revokeObjectURL(was.src); }
+      catch (err) { B.img = null; cx.clearRect(0, 0, 536, 640); crop.classList.remove('has'); pstat(`${NOPE} Choose a smaller JPG or PNG.`, true); e.target.value = ''; syncBuilder(); return; }
+      $('#bzoom').value = 1; $('#bzoom').disabled = false; crop.classList.add('has'); $('#pick-l').textContent = 'Change photo'; $('#bstatus').textContent = '';
+      const small = img.naturalWidth < 400 || img.naturalHeight < 480;
+      pstat(small ? 'Small photo. A larger one will print sharper.' : 'Drag to reposition.', false); syncBuilder(); };
+    img.onerror = () => { URL.revokeObjectURL(url); pstat(`${NOPE} Choose a JPG or PNG under ${MAXMB} MB.${keep}`, true); e.target.value = ''; };
+    img.src = url; });
+  $('#bzoom').addEventListener('input', e => { B.z = +e.target.value; paintCrop(); syncBuilder(); });
+  let drag = null;
+  crop.addEventListener('pointerdown', e => { if (!B.img) return; drag = { x: e.clientX, y: e.clientY, ox: B.ox, oy: B.oy }; crop.setPointerCapture(e.pointerId); });
+  crop.addEventListener('pointermove', e => { if (!drag) return; const r = cropRect(), k = r.cw / crop.getBoundingClientRect().width, cl = v => Math.min(1, Math.max(0, v));
+    if (r.iw - r.cw > 1) B.ox = cl(drag.ox - (e.clientX - drag.x) * k / (r.iw - r.cw)); if (r.ih - r.ch > 1) B.oy = cl(drag.oy - (e.clientY - drag.y) * k / (r.ih - r.ch)); paintCrop(); syncBuilder(); });
+  ['pointerup', 'pointercancel'].forEach(n => crop.addEventListener(n, () => { drag = null; }));
+  ['bname', 'brole', 'bcell', 'bemail', 'bk-primary', 'bk-fifth'].forEach(id => $('#' + id).addEventListener('input', syncBuilder));
+  $('#bform').addEventListener('submit', async e => {
+    e.preventDefault(); const v = bval(), st = $('#bstatus'), btn = $('#bgo'), fail = (msg, id) => { st.className = 'status err'; st.textContent = msg; if (id) $('#' + id).focus(); };
+    await glyphs(); const t = TXT[v.lang];
+    if (!B.img) { pstat('Add your photo first.', true); $('#crop').scrollIntoView({ block: 'center', behavior: 'smooth' }); return fail('Add your photo first.'); }
+    if (!v.name.trim()) return fail('Enter your full name.', 'bname');
+    if (!v.cell) return fail('Enter your cell number.', 'bcell');
+    if (!/^\S+@\S+\.\S+$/.test(v.email)) return fail('Enter your email address, for example name@company.com.', 'bemail');
+    if (t.adv[0] !== t.adv[1] && B.male === null) return fail(`Choose the heading that goes above your name: ${t.adv[0]} or ${t.adv[1]}.`, 'badv-0');
+    const bad = unsupported(v.name.toLocaleUpperCase(v.lang) + v.role + v.cell + v.email); if (bad.length) return fail(`These characters cannot be printed in the brochure's typeface: ${bad.join(' ')}. Remove them and try again.`);
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Building…';
+    try { const jpeg = new Uint8Array(await (await new Promise(r => crop.toBlob(r, 'image/jpeg', .92))).arrayBuffer()), out = await buildPdf(v.kind, v.lang, v, jpeg);
+      const who = v.name.trim().replace(/\s+/g, ' ').replace(/[\\/:*?"<>|]/g, ''), name = fileName(v.kind, v.lang, who, 'pdf');
+      VT.deliver(st, out, name, 'Ready.'); }
+    catch (err) { fail('The brochure could not be built. Check your connection and try again.'); console.error(err); }
+    btn.disabled = false;
+  });
+  setLang(state.lang);
+  });
+  </script>
+</body>
+</html>
