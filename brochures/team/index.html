@@ -13,13 +13,13 @@
   <meta property="og:title" content="Vitalis Tower | In-house Team">
   <meta property="og:description" content="Vitalis Tower brochures for the in-house team.">
   <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/team/">
-  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071250">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071454">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="/images/favicon.png">
-  <link rel="stylesheet" href="../assets/site.css?v=202612071250">
+  <link rel="stylesheet" href="../assets/site.css?v=202612071454">
   <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
@@ -36,31 +36,35 @@
       <div class="langs" id="langs" role="group" aria-label="Language"></div>
       <h2 class="grp" id="g-w"></h2><div class="list" id="who" role="radiogroup" aria-labelledby="g-w"></div>
       <h2 class="grp" id="g-b"></h2><div class="list" id="docs"></div>
+      <h2 class="grp" id="g-6"></h2><div class="list" id="docs6"></div>
       <p class="status" id="tstatus" role="status"></p>
     </div>
   </main>
 
   <script>window.VT_BASE = '../';</script>
-  <script src="../assets/manifest.js?v=202612071250" defer></script>
-  <script src="../assets/glyphs.js?v=202612071250" defer></script>
-  <script src="../assets/engine.js?v=202612071250" defer></script>
+  <script src="../assets/manifest.js?v=202612071454" defer></script>
+  <script src="../assets/glyphs.js?v=202612071454" defer></script>
+  <script src="../assets/engine.js?v=202612071454" defer></script>
   <script>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
   const { $, el, ICON, TICK, GROUP, UI, TXT, presLabel, fileName, bytesOf, buildPdf, buildTeamPdf, langBar, row, ticked, getLang, keepLang } = VT;
   let T = null;                                   // the team's details, readable only after the password opens assets/team.bin
   const state = { lang: getLang(), who: null }, t = () => UI[state.lang];
-  function words() { const u = t(); $('#h1').textContent = u.team; document.title = u.team + ' | Vitalis Tower'; $('#gpw').placeholder = u.pw; $('#gpw').setAttribute('aria-label', u.pw); $('#ggo').textContent = u.open; $('#g-w').textContent = u.member; $('#g-b').textContent = u.brochures; document.documentElement.lang = state.lang; }
+  function words() { const u = t(); $('#h1').textContent = u.team; document.title = u.team + ' | Vitalis Tower'; $('#gpw').placeholder = u.pw; $('#gpw').setAttribute('aria-label', u.pw); $('#ggo').textContent = u.open; $('#g-w').textContent = u.member; $('#g-b').textContent = u.brochures; $('#g-6').textContent = u.sixgrp; document.documentElement.lang = state.lang; }
   words();
 
   /* ---------- Password ---------- */
-  async function unlock(pw) {                     // assets/team.bin = salt (16) + iv (12) + AES-GCM data; the key comes from the password
-    const buf = await bytesOf('assets/team.bin'), enc = new TextEncoder().encode(pw.trim().toLowerCase());
+  async function unseal(rel, pw) {                // a sealed file = salt (16) + iv (12) + AES-GCM data; the key comes from the password
+    const buf = await bytesOf(rel), enc = new TextEncoder().encode(pw.trim().toLowerCase());
     const base = await crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveKey']);
     const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: buf.slice(0, 16), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, key, buf.slice(28))));
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, key, buf.slice(28));
   }
-  function open(data, pw) { T = data; try { sessionStorage.setItem('vt-team', pw); } catch (e) {} $('#gate').hidden = true; $('#team').hidden = false; setLang(state.lang); }
+  const unlock = async pw => JSON.parse(new TextDecoder().decode(await unseal('assets/team.bin', pw)));
+  // The 6% broker commission page is sealed with the same password, so it is not readable from the open site.
+  let PW = null; const sixes = {}, sixPage = (L, kind) => sixes[L + kind] || (sixes[L + kind] = unseal(`six/${L}/${kind === 'presentation' ? 'presentation' : 'brochure'}.bin`, PW).then(b => new Uint8Array(b)));
+  function open(data, pw) { T = data; PW = pw; try { sessionStorage.setItem('vt-team', pw); } catch (e) {} $('#gate').hidden = true; $('#team').hidden = false; setLang(state.lang); }
   $('#gate').addEventListener('submit', async e => {
     e.preventDefault(); const pw = $('#gpw').value, st = $('#gstatus'), btn = $('#ggo');
     if (!pw.trim()) { st.className = 'status err'; st.textContent = t().enterpw; return; }
@@ -84,14 +88,17 @@
     // "Whole team": all four faces and names on the same last page
     { const i = el('i'), g = el('b', { className: 'grp-ic' }); i.innerHTML = TICK; g.innerHTML = GROUP;
       $('#who').append(el('label', { className: 'row pick' }, el('input', { type: 'radio', name: 'who', id: 'who-all', value: 'all', checked: state.who === 'all', onchange: () => { state.who = 'all'; st.textContent = ''; } }), el('span', {}, g, u.allteam), i)); }
-    $('#docs').replaceChildren(...[['primary', u.primary], ['fifth', u.fifth], ['presentation', presLabel(L)]].map(([kind, label]) => { const r = row(label, ICON, { onclick: async () => {
+    // The same three documents twice: as they are, and in the 6% section with the broker commission page as the second-to-last page.
+    const rows = six => [['primary', u.primary], ['fifth', u.fifth], ['presentation', presLabel(L, six ? 1 : 0)]].map(([kind, label]) => { const r = row(label, ICON, { onclick: async () => {
       const k = state.who; st.className = 'status';
-      if (!k) { st.className = 'status err'; st.textContent = u.pickmember; const w = $('#who'); w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); return; }
+      if (!k) { st.className = 'status err'; st.textContent = u.pickmember; const w = $('#who'); w.classList.remove('nudge'); void w.offsetWidth; w.classList.add('nudge'); w.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       r.disabled = true; st.textContent = u.preparing;
-      try { const all = k === 'all', order = (T.order || members(L)).filter(m => members(L).includes(m)), out = all ? await buildTeamPdf(kind, L, order.map(m => person(m, L)), order.map(photo)) : await buildPdf(kind, L, person(k, L), photo(k));
-        VT.deliver(st, out, fileName(kind, L, all ? u.teamfile : T.people[k].full, 'pdf'), u.ready, L); ticked(r); }
+      try { const all = k === 'all', order = (T.order || members(L)).filter(m => members(L).includes(m)), extra = six ? await sixPage(L, kind) : null;
+        const out = all ? await buildTeamPdf(kind, L, order.map(m => person(m, L)), order.map(photo), extra) : await buildPdf(kind, L, person(k, L), photo(k), extra), who = all ? u.teamfile : T.people[k].full;
+        VT.deliver(st, out, fileName(kind, L, six ? `${u.sixfile} - ${who}` : who, 'pdf'), u.ready, L); ticked(r); }
       catch (e) { st.className = 'status err'; st.textContent = u.failprep; console.error(e); }
-      r.disabled = false; } }); return r; }));
+      r.disabled = false; } }); return r; });
+    $('#docs').replaceChildren(...rows(false)); $('#docs6').replaceChildren(...rows(true));
   }
   });
   </script>
