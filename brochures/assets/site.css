@@ -48,6 +48,11 @@ a { color: var(--tint-strong); }
 .row i svg { width: 26px; height: 26px; }
 .row.nav i { color: var(--label-3); width: 18px; } .row.nav i svg { width: 18px; height: 18px; }
 .row.nav > span svg { width: 22px; height: 22px; color: var(--label-2); flex: none; }
+/* Build your own: the one coloured row */
+.row.accent, .row.accent:hover { background: var(--tint-strong); color: #fff; font-weight: 600; }
+.row.accent:active, .row.accent:hover:active { background: #0062C4; }
+.row.accent i { color: rgba(255,255,255,.85); }
+.row.accent + .row::before { display: none; }
 .row.done i { color: var(--ok); }
 .row[disabled] { cursor: progress; opacity: .55; }
 .row img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; flex: none; }
