@@ -13,13 +13,13 @@
   <meta property="og:title" content="Vitalis Tower | Discovery Materials">
   <meta property="og:description" content="Brochures, floor plans, flyer and presentation for Vitalis Tower in Aventura, in English, Spanish, Portuguese and Russian.">
   <meta property="og:url" content="https://vitalis.twelvecreative.io/brochures/">
-  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071240">
+  <meta property="og:image" content="https://vitalis.twelvecreative.io/brochures/assets/share.jpg?v=202612071250">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Vitalis Tower in Aventura, with the words Discovery Materials">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" href="/images/favicon.png">
-  <link rel="stylesheet" href="assets/site.css?v=202612071240">
+  <link rel="stylesheet" href="assets/site.css?v=202612071250">
   <!-- Relative links below need the trailing slash: /brochures -> /brochures/ -->
   <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 </head>
@@ -33,8 +33,8 @@
     <h2 class="grp" id="g-x"></h2><nav class="list" id="pro" aria-labelledby="g-x"></nav>
   </main>
 
-  <script src="assets/manifest.js?v=202612071240" defer></script>
-  <script src="assets/engine.js?v=202612071240" defer></script>
+  <script src="assets/manifest.js?v=202612071250" defer></script>
+  <script src="assets/engine.js?v=202612071250" defer></script>
   <script>
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
@@ -42,7 +42,11 @@
   const DOCS = [['primary', 'pdf'], ['fifth', 'pdf'], ['flyer', 'png'], ['presentation', 'pdf']];
   const PLANS = [['ground', 'ground'], ['fifth', 'pfifth'], ['sixth', 'psixth'], ['5th-layout', 'l5'], ['6th-layout', 'l6']];
   // One tap on a row downloads that file in the chosen language. The rows themselves read in that language too.
-  const file = (label, href, name) => { const r = row(label, ICON, { href: href + V, download: name }); r.addEventListener('click', () => ticked(r)); return r; };
+  const file = (label, href, name) => { const r = row(label, ICON, { href: href + V, download: name });
+    r.addEventListener('click', e => {             // phones: hand the file to the share sheet (save it, or send it to someone); computers: plain download
+      if (!VT.SHEET) return ticked(r);
+      e.preventDefault(); VT.sheet({ title: label, lang: document.documentElement.lang, file: p => VT.fetchFile(href + V, name, p), href: href + V, done: () => ticked(r) }); });
+    return r; };
   const nav = (label, href, lead) => { const r = row(label, ARROW, { href }); r.classList.add('nav'); if (lead) r.firstChild.insertAdjacentHTML('afterbegin', lead); return r; };
   function render(L) {
     const t = UI[L]; langBar($('#langs'), L, k => { keepLang(k); render(k); });
