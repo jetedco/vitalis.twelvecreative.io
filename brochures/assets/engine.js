@@ -10,6 +10,7 @@
   const ARROW = SV('<path d="M9 5.5 15.5 12 9 18.5"/>', 2.2);                                                                // chevron
   const LOCK = SV('<rect x="5.5" y="10.5" width="13" height="9.5" rx="2.4"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5"/>');
   const GROUP = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#E5E5EA"/><g fill="#8E8E93"><circle cx="20" cy="15.5" r="5"/><path d="M10.5 30c0-5 4.3-8 9.5-8s9.5 3 9.5 8z"/><circle cx="9.6" cy="17.5" r="3.4"/><path d="M3.4 28.5c0-3.6 2.7-6 6.2-6 .9 0 1.8.2 2.5.5-2 1.600-3.200 3.600-3.400 5.500z"/><circle cx="30.4" cy="17.5" r="3.4"/><path d="M36.600 28.500c0-3.600-2.700-6-6.200-6-.9 0-1.800.2-2.500.5 2 1.600 3.200 3.600 3.400 5.500z"/></g></svg>';
+  const SHARE = SV('<path d="M12 3.5v11M8 7.300l4-4 4 4"/><path d="M8 10.500H6.800A1.800 1.800 0 0 0 5 12.300v6.400a1.800 1.800 0 0 0 1.800 1.800h10.400a1.800 1.800 0 0 0 1.800-1.800v-6.400a1.800 1.800 0 0 0-1.800-1.800H16"/>', 1.9);
   const TICK = SV('<path d="M5 12.6l4.6 4.6L19 7.4"/>', 2.4);
   const SHORT = { en: 'English', es: 'Español', pt: 'Português', ru: 'Русский' };   // what the language buttons say
   // Everything the pages say, in the language of the chosen tab.
@@ -20,28 +21,28 @@
       nope: 'This is not a photo, or it’s too heavy.', size: 'This one is {n} MB.', pick: 'Choose a JPG or PNG under 25 MB.', keep: 'Your current photo is still in place.', smaller: 'Choose a smaller JPG or PNG.', opening: 'Opening…',
       small: 'Small photo. A larger one will print sharper.', drag: 'Drag to reposition.', addphoto: 'Add your photo first.', ename: 'Enter your full name.', ecell: 'Enter your cell number.', eemail: 'Enter your email address.',
       ehead: 'Choose the heading that goes above your name.', echars: 'These characters cannot be printed: {c}', building: 'Building…', ready: 'Ready.', fail: 'Could not build it. Check your connection.', again: 'Download again', share: 'Share or save it',
-      pw: 'Password', open: 'Open', enterpw: 'Enter the password.', checking: 'Checking…', wrong: 'Wrong password.', noload: 'Could not load. Check your connection.', member: 'Team member', allteam: 'Whole team', teamfile: 'Sales Team', pickmember: 'Choose a team member.', preparing: 'Preparing…', failprep: 'Could not prepare it. Check your connection.' },
+      pw: 'Password', open: 'Open', send: 'Send or save', cancel: 'Cancel', enterpw: 'Enter the password.', checking: 'Checking…', wrong: 'Wrong password.', noload: 'Could not load. Check your connection.', member: 'Team member', allteam: 'Whole team', teamfile: 'Sales Team', pickmember: 'Choose a team member.', preparing: 'Preparing…', failprep: 'Could not prepare it. Check your connection.' },
     es: { brochures: 'Folletos', plans: 'Planos', pro: 'Profesionales inmobiliarios', primary: 'Folleto Principal', fifth: 'Folleto del Quinto Piso', flyer: 'Volante de una página', presentation: 'Presentación',
       ground: 'Plano de Planta Baja', pfifth: 'Plano del Quinto Piso', psixth: 'Plano del Sexto Piso', l5: 'Distribución Propuesta · 5.º Piso', l6: 'Distribución Propuesta · 6.º Piso', team: 'Equipo interno', build: 'Cree su propio folleto',
       photo: 'Foto', choose: 'Elegir foto', change: 'Cambiar foto', name: 'Nombre completo', role: 'Cargo (opcional)', cell: 'Celular', email: 'Correo electrónico', heading: 'Encabezado sobre su nombre', go: 'Crear mi folleto',
       nope: 'Esto no es una foto o pesa demasiado.', size: 'Esta pesa {n} MB.', pick: 'Elija un JPG o PNG de menos de 25 MB.', keep: 'Su foto actual sigue en su lugar.', smaller: 'Elija un JPG o PNG más pequeño.', opening: 'Abriendo…',
       small: 'Foto pequeña. Una más grande se imprimirá más nítida.', drag: 'Arrastre para reubicarla.', addphoto: 'Primero agregue su foto.', ename: 'Escriba su nombre completo.', ecell: 'Escriba su número de celular.', eemail: 'Escriba su correo electrónico.',
       ehead: 'Elija el encabezado que va sobre su nombre.', echars: 'Estos caracteres no se pueden imprimir: {c}', building: 'Creando…', ready: 'Listo.', fail: 'No se pudo crear. Revise su conexión.', again: 'Descargar de nuevo', share: 'Compartir o guardar',
-      pw: 'Contraseña', open: 'Abrir', enterpw: 'Escriba la contraseña.', checking: 'Verificando…', wrong: 'Contraseña incorrecta.', noload: 'No se pudo cargar. Revise su conexión.', member: 'Miembro del equipo', allteam: 'Todo el equipo', teamfile: 'Equipo de ventas', pickmember: 'Elija un miembro del equipo.', preparing: 'Preparando…', failprep: 'No se pudo preparar. Revise su conexión.' },
+      pw: 'Contraseña', open: 'Abrir', send: 'Enviar o guardar', cancel: 'Cancelar', enterpw: 'Escriba la contraseña.', checking: 'Verificando…', wrong: 'Contraseña incorrecta.', noload: 'No se pudo cargar. Revise su conexión.', member: 'Miembro del equipo', allteam: 'Todo el equipo', teamfile: 'Equipo de ventas', pickmember: 'Elija un miembro del equipo.', preparing: 'Preparando…', failprep: 'No se pudo preparar. Revise su conexión.' },
     pt: { brochures: 'Folhetos', plans: 'Plantas', pro: 'Profissionais imobiliários', primary: 'Folheto Principal', fifth: 'Folheto do Quinto Andar', flyer: 'Panfleto de uma página', presentation: 'Apresentação',
       ground: 'Planta do Térreo', pfifth: 'Planta do Quinto Andar', psixth: 'Planta do Sexto Andar', l5: 'Layout Proposto · 5º Andar', l6: 'Layout Proposto · 6º Andar', team: 'Equipe interna', build: 'Crie seu próprio folheto',
       photo: 'Foto', choose: 'Escolher foto', change: 'Trocar foto', name: 'Nome completo', role: 'Cargo (opcional)', cell: 'Celular', email: 'E-mail', heading: 'Título acima do seu nome', go: 'Criar meu folheto',
       nope: 'Isto não é uma foto ou o arquivo é pesado demais.', size: 'Este tem {n} MB.', pick: 'Escolha um JPG ou PNG com menos de 25 MB.', keep: 'Sua foto atual continua no lugar.', smaller: 'Escolha um JPG ou PNG menor.', opening: 'Abrindo…',
       small: 'Foto pequena. Uma maior ficará mais nítida na impressão.', drag: 'Arraste para reposicionar.', addphoto: 'Adicione sua foto primeiro.', ename: 'Digite seu nome completo.', ecell: 'Digite seu número de celular.', eemail: 'Digite seu e-mail.',
       ehead: 'Escolha o título que vai acima do seu nome.', echars: 'Estes caracteres não podem ser impressos: {c}', building: 'Criando…', ready: 'Pronto.', fail: 'Não foi possível criar. Verifique sua conexão.', again: 'Baixar novamente', share: 'Compartilhar ou salvar',
-      pw: 'Senha', open: 'Abrir', enterpw: 'Digite a senha.', checking: 'Verificando…', wrong: 'Senha incorreta.', noload: 'Não foi possível carregar. Verifique sua conexão.', member: 'Membro da equipe', allteam: 'Toda a equipe', teamfile: 'Equipe de vendas', pickmember: 'Escolha um membro da equipe.', preparing: 'Preparando…', failprep: 'Não foi possível preparar. Verifique sua conexão.' },
+      pw: 'Senha', open: 'Abrir', send: 'Enviar ou salvar', cancel: 'Cancelar', enterpw: 'Digite a senha.', checking: 'Verificando…', wrong: 'Senha incorreta.', noload: 'Não foi possível carregar. Verifique sua conexão.', member: 'Membro da equipe', allteam: 'Toda a equipe', teamfile: 'Equipe de vendas', pickmember: 'Escolha um membro da equipe.', preparing: 'Preparando…', failprep: 'Não foi possível preparar. Verifique sua conexão.' },
     ru: { brochures: 'Брошюры', plans: 'Планы этажей', pro: 'Специалистам по недвижимости', primary: 'Основная брошюра', fifth: 'Брошюра пятого этажа', flyer: 'Одностраничный флаер', presentation: 'Презентация',
       ground: 'План первого этажа', pfifth: 'План пятого этажа', psixth: 'План шестого этажа', l5: 'Предлагаемая планировка · 5-й этаж', l6: 'Предлагаемая планировка · 6-й этаж', team: 'Наша команда', build: 'Создать свою брошюру',
       photo: 'Фото', choose: 'Выбрать фото', change: 'Заменить фото', name: 'Имя и фамилия', role: 'Должность (необязательно)', cell: 'Мобильный телефон', email: 'Эл. почта', heading: 'Заголовок над вашим именем', go: 'Создать брошюру',
       nope: 'Это не фото, или файл слишком большой.', size: 'Размер этого файла — {n} МБ.', pick: 'Выберите JPG или PNG до 25 МБ.', keep: 'Текущее фото осталось на месте.', smaller: 'Выберите JPG или PNG поменьше.', opening: 'Открываем…',
       small: 'Фото маленькое. Более крупное будет чётче при печати.', drag: 'Перетащите, чтобы изменить положение.', addphoto: 'Сначала добавьте фото.', ename: 'Введите имя и фамилию.', ecell: 'Введите номер мобильного телефона.', eemail: 'Введите адрес эл. почты.',
       ehead: 'Выберите заголовок над вашим именем.', echars: 'Эти символы нельзя напечатать: {c}', building: 'Создаём…', ready: 'Готово.', fail: 'Не удалось создать. Проверьте подключение.', again: 'Скачать ещё раз', share: 'Поделиться или сохранить',
-      pw: 'Пароль', open: 'Открыть', enterpw: 'Введите пароль.', checking: 'Проверяем…', wrong: 'Неверный пароль.', noload: 'Не удалось загрузить. Проверьте подключение.', member: 'Сотрудник', allteam: 'Вся команда', teamfile: 'Отдел продаж', pickmember: 'Выберите сотрудника.', preparing: 'Готовим…', failprep: 'Не удалось подготовить. Проверьте подключение.' }
+      pw: 'Пароль', open: 'Открыть', send: 'Отправить или сохранить', cancel: 'Отмена', enterpw: 'Введите пароль.', checking: 'Проверяем…', wrong: 'Неверный пароль.', noload: 'Не удалось загрузить. Проверьте подключение.', member: 'Сотрудник', allteam: 'Вся команда', teamfile: 'Отдел продаж', pickmember: 'Выберите сотрудника.', preparing: 'Готовим…', failprep: 'Не удалось подготовить. Проверьте подключение.' }
   };
   // "Presentation (36 pages)": the page count comes from the file itself, worded for each language.
   const pagesWord = (L, n) => L === 'en' ? (n === 1 ? 'page' : 'pages') : L === 'es' || L === 'pt' ? (n === 1 ? 'página' : 'páginas') : (n % 10 === 1 && n % 100 !== 11 ? 'страница' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'страницы' : 'страниц');
@@ -77,10 +78,40 @@
   function saveBytes(bytes, name) { const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })); saveUrl(url, name); setTimeout(() => URL.revokeObjectURL(url), 10 * 60 * 1000); return url; }
 
   // After a brochure is built: start the download, leave a way to get it again, and on phones offer the share sheet (Save to Files, WhatsApp, Messages).
-  function deliver(statusEl, bytes, name, msg, lang) { const t = UI[lang] || UI.en;
-    const url = saveBytes(bytes, name); statusEl.className = 'status'; statusEl.textContent = msg + ' '; statusEl.append(el('a', { href: url, download: name, text: t.again }));
-    try { const file = new File([bytes], name, { type: 'application/pdf' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) statusEl.append(' · ', el('button', { type: 'button', className: 'linkbtn', text: t.share, onclick: () => navigator.share({ files: [file], title: name }).catch(() => {}) })); } catch (e) {}
+  /* On a phone a PDF link only opens a viewer tab, so there the file goes to the phone's own share sheet instead:
+     Save to Files, Messages, WhatsApp, Mail, AirDrop. A small sheet shows progress and holds the buttons. */
+  const SHEET = (() => { try { return matchMedia('(pointer: coarse)').matches && !!navigator.share && !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.pdf', { type: 'application/pdf' })] }); } catch (e) { return false; } })();
+  const MIME = { pdf: 'application/pdf', png: 'image/png' };
+  let lastFile = null;                            // the most recent download, so a second tap is instant
+  async function fetchFile(url, name, onp) {
+    if (lastFile && lastFile.url === url) return lastFile.file;
+    const r = await fetch(url); if (!r.ok) throw new Error('Could not load ' + url);
+    const type = MIME[name.split('.').pop()] || 'application/octet-stream', total = +r.headers.get('content-length') || 0; let file;
+    if (r.body && total) { const rd = r.body.getReader(), parts = []; let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onp(Math.min(.99, got / total)); } file = new File(parts, name, { type }); }
+    else file = new File([await r.blob()], name, { type });
+    lastFile = { url, file }; return file;
+  }
+  function sheet({ title, lang, file, href, done }) {   // file: a File, or a function (progress) => Promise<File>; href: where "Open" goes
+    const t = UI[lang] || UI.en, status = el('p', { className: 'sheet-s', role: 'status', text: t.preparing }), send = el('button', { type: 'button', className: 'b full', disabled: true }), open = el('a', { className: 'b full tinted', target: '_blank', rel: 'noopener', text: t.open });
+    send.innerHTML = SHARE; send.append(t.send); if (href) open.href = href; else open.hidden = true;
+    const box = el('div', { className: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title }, el('div', { className: 'sheet-grab' }), el('h2', { className: 'sheet-t', text: title }), status, send, open, el('button', { type: 'button', className: 'b full plain', text: t.cancel, onclick: () => close() }));
+    const bg = el('div', { className: 'sheet-bg', onclick: e => { if (e.target === bg) close(); } }, box), back = document.activeElement, onKey = e => { if (e.key === 'Escape') close(); };
+    function close() { bg.remove(); document.removeEventListener('keydown', onKey); document.documentElement.classList.remove('sheet-open'); if (back && back.focus) back.focus(); }
+    document.addEventListener('keydown', onKey); document.documentElement.classList.add('sheet-open'); document.body.append(bg); requestAnimationFrame(() => bg.classList.add('in'));
+    const share = f => navigator.share({ files: [f] }).then(() => { close(); if (done) done(); return true; }, e => { if (e && e.name !== 'AbortError') status.textContent = ''; return false; });
+    (async () => {
+      let f; try { f = typeof file === 'function' ? await file(p => { status.textContent = `${t.preparing} ${Math.round(p * 100)}%`; }) : file; } catch (e) { status.className = 'sheet-s err'; status.textContent = t.noload; return; }
+      if (!document.body.contains(bg)) return;
+      if (!href) { open.href = URL.createObjectURL(f); open.hidden = false; }
+      status.textContent = ''; send.disabled = false; send.onclick = () => share(f); send.focus();
+      if (navigator.userActivation && navigator.userActivation.isActive) share(f);      // the tap is still fresh: go straight to the phone's share sheet
+    })();
+  }
+  // After a brochure is built. Phones: the share sheet. Computers: the download starts, with a way to get it again.
+  function deliver(statusEl, bytes, name, msg, lang) { const t = UI[lang] || UI.en, file = new File([bytes], name, { type: 'application/pdf' });
+    statusEl.className = 'status'; statusEl.textContent = msg + ' ';
+    if (SHEET) { const again = () => sheet({ title: name.replace(/\.pdf$/, ''), lang, file }); statusEl.append(el('button', { type: 'button', className: 'linkbtn', text: t.send, onclick: again })); again(); return; }
+    const url = saveBytes(bytes, name); statusEl.append(el('a', { href: url, download: name, text: t.again }));
   }
 
   /* ---------- Last-page engine: one layout, drawn as the preview (SVG) and into the PDF ---------- */
@@ -184,5 +215,5 @@
     const pages = pdf.getPages(), { ops, photos } = teamLayout(kind, lang, people);
     await paint(L, pdf, pages[pages.length - 1], ops, photos, jpegs); return pdf.save();
   }
-  window.VT = { BASE, M, V, presLabel, $, el, ICON, LOCK, CHECK, ARROW, TICK, SHORT, UI, getLang, keepLang, langBar, row, ticked, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf, buildTeamPdf, GROUP };
+  window.VT = { BASE, M, V, presLabel, $, el, ICON, LOCK, CHECK, ARROW, TICK, SHORT, UI, getLang, keepLang, langBar, row, ticked, LANGS, NAME, TXT, fileName, mb, dlBtn, saveUrl, saveBytes, deliver, glyphs, tw, unsupported, layout, drawPreview, bytesOf, buildPdf, buildTeamPdf, GROUP, SHEET, sheet, fetchFile };
 })();

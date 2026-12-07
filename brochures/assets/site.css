@@ -79,6 +79,21 @@ a { color: var(--tint-strong); }
 .b.full { width: 100%; margin-top: 18px; }
 .b.tinted { background: rgba(0,122,255,.12); color: var(--tint-strong); min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; white-space: nowrap; }
 
+/* The sheet that slides up on a phone after a tap: send or save the file, or open it */
+.b.plain { background: none; color: var(--tint-strong); font-weight: 400; margin-top: 4px; }
+.b svg { width: 22px; height: 22px; margin-right: 8px; flex: none; }
+.sheet-open { overflow: hidden; }
+.sheet-bg { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0); transition: background .22s; }
+.sheet-bg.in { background: rgba(0,0,0,.32); }
+.sheet { width: 100%; max-width: 460px; background: var(--bg); border-radius: 16px 16px 0 0; padding: 8px 16px calc(14px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .26s cubic-bezier(.2,.8,.2,1); box-shadow: 0 -8px 30px rgba(0,0,0,.18); }
+.sheet-bg.in .sheet { transform: none; }
+.sheet-grab { width: 36px; height: 5px; border-radius: 3px; background: #C7C7CC; margin: 0 auto 14px; }
+.sheet-t { margin: 0 8px; font-size: 17px; font-weight: 600; text-align: center; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.sheet-s { margin: 4px 8px 0; min-height: 18px; font-size: 13px; text-align: center; color: var(--label-2); }
+.sheet-s.err { color: var(--err); }
+.sheet .b.full { margin-top: 10px; }
+.sheet .b.tinted { min-height: 50px; font-size: 17px; border-radius: 14px; }
+
 /* Text fields sit in a white group, one per line */
 .list > input { appearance: none; display: block; position: relative; width: 100%; min-height: 52px; padding: 0 16px; margin: 0; border: 0; border-radius: 0; background: var(--cell); color: var(--label); font: inherit; font-size: 17px; }
 .list > input + input { border-top: .5px solid var(--sep); }
