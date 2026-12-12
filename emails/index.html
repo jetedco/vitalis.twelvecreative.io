@@ -27,6 +27,27 @@
     #frame { display: block; width: 700px; height: 600px; border: 0; background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 34px rgba(0,0,0,.09); }
     .stage.phone #frame { border-radius: 30px; }
     .next { margin-top: 26px; }
+    /* Notes: one shared list per email, kept in a Google Sheet; beside the email on a wide screen, above it on a narrow one */
+    .notes .grp { margin-top: 18px; }
+    .note { position: relative; padding: 11px 16px 12px; }
+    .note + .note { border-top: .5px solid var(--sep); }
+    .note b { font-size: 15px; font-weight: 600; }
+    .note time { margin-left: 8px; font-size: 13px; color: var(--label-2); }
+    .note p { margin: 3px 0 0; font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .note button { appearance: none; border: 0; background: none; padding: 6px 0 0; font: inherit; font-size: 13px; color: var(--tint-strong); cursor: pointer; }
+    .ncompose { margin-top: 12px; }
+    .ncompose textarea { appearance: none; display: block; width: 100%; min-height: 92px; padding: 13px 16px; margin: 0; border: 0; border-top: .5px solid var(--sep); border-radius: 0; background: var(--cell); color: var(--label); font: inherit; font-size: 17px; line-height: 1.35; resize: vertical; }
+    .ncompose textarea::placeholder { color: var(--label-3); }
+    .ncompose textarea:focus { outline: none; background: #FAFAFC; }
+    .notes .b.full { margin-top: 12px; }
+    .row .cnt { margin-left: auto; padding-right: 2px; font-size: 15px; font-style: normal; color: var(--label-2); white-space: nowrap; }
+    @media (min-width: 1100px) {
+      #page.wide { max-width: 1100px; }
+      .cols { display: grid; grid-template-columns: 700px minmax(0, 1fr); gap: 30px; align-items: start; margin-top: 18px; }
+      .cols .stage { order: 1; margin-top: 0; }
+      .cols .notes { order: 2; position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow: auto; }
+      .cols .notes .grp { margin-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -52,7 +73,20 @@
         <label><input type="radio" name="mode" value="desktop" checked><span>Desktop</span></label>
         <label><input type="radio" name="mode" value="phone"><span>Phone</span></label>
       </div>
-      <div class="stage" id="stage"><div class="scaler" id="scaler"><iframe id="frame" title="Email"></iframe></div></div>
+      <div class="cols">
+        <section class="notes" id="notes" hidden aria-label="Notes">
+          <h2 class="grp">Notes</h2>
+          <div class="list" id="nlist" hidden></div>
+          <p class="status" id="nempty"></p>
+          <div class="list ncompose">
+            <input type="text" id="nname" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="80">
+            <textarea id="ntext" placeholder="Add a note on this email" aria-label="Add a note on this email" maxlength="4000"></textarea>
+          </div>
+          <button class="b full" type="button" id="npost">Add note</button>
+          <p class="status" id="nstatus" role="status"></p>
+        </section>
+        <div class="stage" id="stage"><div class="scaler" id="scaler"><iframe id="frame" title="Email"></iframe></div></div>
+      </div>
       <div class="list next" id="next"></div>
     </div>
   </main>
@@ -61,26 +95,28 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg>';
-  let EMAILS = null, cur = -1;
+  let EMAILS = null, cur = -1, STORE = null, NOTES = [], loaded = false;
 
   /* ---------- Password: the emails are stored sealed, readable only in the browser once the password opens emails.bin ---------- */
   async function unseal(pw) {                     // a sealed file = salt (16) + iv (12) + AES-GCM data; the key comes from the password
-    const res = await fetch('emails.bin?v=202612121730', { cache: 'no-store' }); if (!res.ok) throw new Error('Could not load');
+    const res = await fetch('emails.bin?v=202612121840', { cache: 'no-store' }); if (!res.ok) throw new Error('Could not load');
     const buf = new Uint8Array(await res.arrayBuffer()), enc = new TextEncoder().encode(pw.trim().toLowerCase());
     const base = await crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveKey']);
     const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: buf.slice(0, 16), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, key, buf.slice(28)))).emails;
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, key, buf.slice(28))));
   }
-  function open(list, pw) {
-    EMAILS = list; try { sessionStorage.setItem('vt-team', pw); } catch (e) {}
+  function open(data, pw) {
+    EMAILS = data.emails; STORE = data.notes || null; try { sessionStorage.setItem('vt-team', pw); } catch (e) {}
     $('#gate').hidden = true;
-    list.forEach((e, i) => $('#rows').append(rowFor(e, i)));
+    EMAILS.forEach((e, i) => $('#rows').append(rowFor(e, i)));
     route();
+    if (STORE) { $('#notes').hidden = false; try { $('#nname').value = localStorage.getItem('vt-notes-name') || ''; } catch (e) {} load(); }
   }
   function rowFor(e, i, lead) {
     const a = document.createElement('a'); a.className = 'row nav'; a.href = '#' + (i + 1);
     const s = document.createElement('span'), t = document.createElement('span'), sm = document.createElement('small'), ic = document.createElement('i');
-    t.className = 'tt'; t.textContent = e.title; sm.textContent = lead || e.month; t.append(sm); s.append(t); ic.innerHTML = CHEV; a.append(s, ic); return a;
+    t.className = 'tt'; t.textContent = e.title; sm.textContent = lead || e.month; t.append(sm); s.append(t); ic.innerHTML = CHEV;
+    if (lead) a.append(s, ic); else { const c = document.createElement('em'); c.className = 'cnt'; c.dataset.n = i + 1; a.append(s, c, ic); } return a;
   }
   $('#gate').addEventListener('submit', async ev => {
     ev.preventDefault(); const pw = $('#gpw').value, st = $('#gstatus'), btn = $('#ggo');
@@ -92,11 +128,46 @@
   });
   (async () => { let pw = null; try { pw = sessionStorage.getItem('vt-team'); } catch (e) {} if (pw) { try { open(await unseal(pw), pw); } catch (e) {} } })();
 
+  /* ---------- Notes: saved to one Google Sheet through a small script; everyone with the password sees them ---------- */
+  const mine = () => { try { return JSON.parse(localStorage.getItem('vt-notes-mine') || '[]'); } catch (e) { return []; } };
+  function owner() { let o = null; try { o = localStorage.getItem('vt-notes-own'); } catch (e) {} if (!o) { o = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); try { localStorage.setItem('vt-notes-own', o); } catch (e) {} } return o; }
+  async function api(body) {
+    const res = await fetch(STORE.url, { method: 'POST', body: JSON.stringify(Object.assign({ k: STORE.key }, body)) }), j = await res.json();
+    if (!j.ok) throw new Error(j.error || 'failed');
+    NOTES = (j.notes || []).sort((a, b) => a.t - b.t); loaded = true; paint(); return j;
+  }
+  async function load() { try { await api({ op: 'list' }); } catch (e) { if (!loaded) $('#nempty').textContent = 'Notes could not be loaded. Check your connection.'; } }
+  function paint() {
+    document.querySelectorAll('.cnt').forEach(c => { const n = NOTES.filter(x => x.e === +c.dataset.n).length; c.textContent = n ? n + (n === 1 ? ' note' : ' notes') : ''; });
+    if (cur < 0 || !STORE) return;
+    const list = $('#nlist'), here = NOTES.filter(x => x.e === cur + 1), my = mine(); list.textContent = '';
+    here.forEach(x => {
+      const d = document.createElement('div'), b = document.createElement('b'), tm = document.createElement('time'), t = document.createElement('p'); d.className = 'note';
+      b.textContent = x.name || 'No name'; tm.textContent = new Date(x.t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); t.textContent = x.text; d.append(b, tm, t);
+      if (my.includes(x.id)) { const del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete'; del.addEventListener('click', async () => { del.disabled = true; try { await api({ op: 'del', id: x.id, own: owner() }); } catch (e) { del.disabled = false; $('#nstatus').className = 'status err'; $('#nstatus').textContent = 'Could not delete. Try again.'; } }); d.append(del); }
+      list.append(d);
+    });
+    list.hidden = !here.length; $('#nempty').textContent = here.length ? '' : loaded ? 'No notes yet.' : 'Loading notes…';
+  }
+  $('#npost').addEventListener('click', async () => {
+    const name = $('#nname').value.trim(), text = $('#ntext').value.trim(), st = $('#nstatus'), btn = $('#npost');
+    if (!name) { st.className = 'status err'; st.textContent = 'Type your name first.'; $('#nname').focus(); return; }
+    if (!text) { st.className = 'status err'; st.textContent = 'Write the note first.'; $('#ntext').focus(); return; }
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Saving…'; const before = new Set(NOTES.map(x => x.id));
+    try {
+      await api({ op: 'add', e: cur + 1, title: EMAILS[cur].title, name, text, own: owner() });
+      const added = NOTES.filter(x => !before.has(x.id) && x.e === cur + 1 && x.text === text).map(x => x.id);
+      try { localStorage.setItem('vt-notes-name', name); localStorage.setItem('vt-notes-mine', JSON.stringify(mine().concat(added))); } catch (e) {}
+      $('#ntext').value = ''; st.textContent = 'Saved.'; paint();
+    } catch (e) { st.className = 'status err'; st.textContent = 'Not saved. Check your connection and try again.'; }
+    btn.disabled = false;
+  });
+
   /* ---------- One email at a time ---------- */
   const mode = () => document.querySelector('input[name="mode"]:checked').value;
   function fit() {                                // Desktop shows the 700px layout (scaled down on a small screen); Phone shows it 390px wide
     if (cur < 0) return;
-    const f = $('#frame'), stage = $('#stage'), avail = $('#view').clientWidth, phone = mode() === 'phone';
+    const f = $('#frame'), stage = $('#stage'), avail = matchMedia('(min-width: 1100px)').matches ? 700 : $('#view').clientWidth, phone = mode() === 'phone';
     const w = phone ? Math.min(390, avail) : 700, s = phone ? 1 : Math.min(1, avail / 700);
     stage.classList.toggle('phone', phone); f.style.width = w + 'px'; f.style.height = '10px';
     let h = 600; try { h = Math.max(f.contentDocument.body.scrollHeight, f.contentDocument.documentElement.scrollHeight); } catch (e) {}
@@ -108,6 +179,7 @@
     $('#v-month').textContent = e.month; $('#v-title').textContent = e.title; $('#v-subject').textContent = 'Subject: ' + e.subject; f.title = e.title;
     f.onload = () => { fit(); try { f.contentDocument.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', fit, { once: true }); }); } catch (err) {} [300, 1200, 3000].forEach(ms => setTimeout(fit, ms)); };
     f.srcdoc = e.html;
+    $('#nstatus').textContent = ''; paint(); if (STORE && loaded) load();
     const nx = $('#next'); nx.textContent = ''; const j = (i + 1) % EMAILS.length; nx.append(rowFor(EMAILS[j], j, i + 1 < EMAILS.length ? 'Next' : 'Back to the first'));
   }
   function route() {
