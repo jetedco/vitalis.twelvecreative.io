@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F2F2F7">
+  <title>Monthly Emails | Vitalis Tower</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <meta name="description" content="Vitalis Tower monthly emails, for review.">
+  <link rel="stylesheet" href="../brochures/assets/site.css?v=202612081645">
+  <!-- Relative links below need the trailing slash: /emails -> /emails/ -->
+  <script>if(!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
+  <style>
+    /* The list of emails, then one email at a time: title, Desktop / Phone, the email itself. */
+    [hidden] { display: none !important; }
+    .row .tt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .row .tt small { font-size: 13px; color: var(--label-2); }
+    .ehead { text-align: center; margin: 4px 0 16px; }
+    .ehead p { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; color: var(--label-2); }
+    .ehead h1 { margin: 0; font-size: 28px; line-height: 1.12; font-weight: 700; letter-spacing: -.022em; text-wrap: balance; }
+    .ehead small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.35; color: var(--label-2); }
+    #mode { max-width: 300px; margin: 0 auto; }
+    .stage { margin: 18px auto 0; position: relative; }
+    .scaler { transform-origin: 0 0; }
+    #frame { display: block; width: 700px; height: 600px; border: 0; background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 34px rgba(0,0,0,.09); }
+    .stage.phone #frame { border-radius: 30px; }
+    .next { margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <main class="page" id="page">
+    <a class="back" id="back" href="#all" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg>Emails</a>
+
+    <header class="mast" id="mast"><img src="../brochures/assets/logo-black.png" alt="Vitalis Tower" width="982" height="894"><h1>Monthly Emails</h1></header>
+
+    <form class="gate" id="gate" novalidate>
+      <div class="list"><input type="password" id="gpw" placeholder="Password" aria-label="Password" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>
+      <button class="b full" type="submit" id="ggo">Open</button>
+      <p class="status" id="gstatus" role="status"></p>
+    </form>
+
+    <div id="home" hidden>
+      <h2 class="grp">One email a month</h2>
+      <div class="list" id="rows"></div>
+    </div>
+
+    <div id="view" hidden>
+      <header class="ehead"><p id="v-month"></p><h1 id="v-title"></h1><small id="v-subject"></small></header>
+      <div class="seg" id="mode" role="radiogroup" aria-label="Screen size">
+        <label><input type="radio" name="mode" value="desktop" checked><span>Desktop</span></label>
+        <label><input type="radio" name="mode" value="phone"><span>Phone</span></label>
+      </div>
+      <div class="stage" id="stage"><div class="scaler" id="scaler"><iframe id="frame" title="Email"></iframe></div></div>
+      <div class="list next" id="next"></div>
+    </div>
+  </main>
+
+  <script>
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg>';
+  let EMAILS = null, cur = -1;
+
+  /* ---------- Password: the emails are stored sealed, readable only in the browser once the password opens emails.bin ---------- */
+  async function unseal(pw) {                     // a sealed file = salt (16) + iv (12) + AES-GCM data; the key comes from the password
+    const res = await fetch('emails.bin?v=202612121730', { cache: 'no-store' }); if (!res.ok) throw new Error('Could not load');
+    const buf = new Uint8Array(await res.arrayBuffer()), enc = new TextEncoder().encode(pw.trim().toLowerCase());
+    const base = await crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: buf.slice(0, 16), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, key, buf.slice(28)))).emails;
+  }
+  function open(list, pw) {
+    EMAILS = list; try { sessionStorage.setItem('vt-team', pw); } catch (e) {}
+    $('#gate').hidden = true;
+    list.forEach((e, i) => $('#rows').append(rowFor(e, i)));
+    route();
+  }
+  function rowFor(e, i, lead) {
+    const a = document.createElement('a'); a.className = 'row nav'; a.href = '#' + (i + 1);
+    const s = document.createElement('span'), t = document.createElement('span'), sm = document.createElement('small'), ic = document.createElement('i');
+    t.className = 'tt'; t.textContent = e.title; sm.textContent = lead || e.month; t.append(sm); s.append(t); ic.innerHTML = CHEV; a.append(s, ic); return a;
+  }
+  $('#gate').addEventListener('submit', async ev => {
+    ev.preventDefault(); const pw = $('#gpw').value, st = $('#gstatus'), btn = $('#ggo');
+    if (!pw.trim()) { st.className = 'status err'; st.textContent = 'Enter the password.'; return; }
+    btn.disabled = true; st.className = 'status'; st.textContent = 'Checking…';
+    try { open(await unseal(pw), pw); st.textContent = ''; }
+    catch (err) { st.className = 'status err'; st.textContent = err && err.message === 'Could not load' || err instanceof TypeError ? 'Could not load. Check your connection.' : 'Wrong password.'; $('#gpw').select(); }
+    btn.disabled = false;
+  });
+  (async () => { let pw = null; try { pw = sessionStorage.getItem('vt-team'); } catch (e) {} if (pw) { try { open(await unseal(pw), pw); } catch (e) {} } })();
+
+  /* ---------- One email at a time ---------- */
+  const mode = () => document.querySelector('input[name="mode"]:checked').value;
+  function fit() {                                // Desktop shows the 700px layout (scaled down on a small screen); Phone shows it 390px wide
+    if (cur < 0) return;
+    const f = $('#frame'), stage = $('#stage'), avail = $('#view').clientWidth, phone = mode() === 'phone';
+    const w = phone ? Math.min(390, avail) : 700, s = phone ? 1 : Math.min(1, avail / 700);
+    stage.classList.toggle('phone', phone); f.style.width = w + 'px'; f.style.height = '10px';
+    let h = 600; try { h = Math.max(f.contentDocument.body.scrollHeight, f.contentDocument.documentElement.scrollHeight); } catch (e) {}
+    f.style.height = h + 'px'; $('#scaler').style.transform = s === 1 ? 'none' : 'scale(' + s + ')';
+    $('#scaler').style.width = w + 'px'; stage.style.width = Math.round(w * s) + 'px'; stage.style.height = Math.round(h * s) + 'px';
+  }
+  function show(i) {
+    cur = i; const e = EMAILS[i], f = $('#frame');
+    $('#v-month').textContent = e.month; $('#v-title').textContent = e.title; $('#v-subject').textContent = 'Subject: ' + e.subject; f.title = e.title;
+    f.onload = () => { fit(); try { f.contentDocument.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', fit, { once: true }); }); } catch (err) {} [300, 1200, 3000].forEach(ms => setTimeout(fit, ms)); };
+    f.srcdoc = e.html;
+    const nx = $('#next'); nx.textContent = ''; const j = (i + 1) % EMAILS.length; nx.append(rowFor(EMAILS[j], j, i + 1 < EMAILS.length ? 'Next' : 'Back to the first'));
+  }
+  function route() {
+    if (!EMAILS) return;
+    const m = (location.hash.match(/^#([1-9])$/) || [])[1], i = m ? m - 1 : -1, one = i >= 0 && i < EMAILS.length;
+    $('#home').hidden = one; $('#mast').hidden = one; $('#view').hidden = !one; $('#back').hidden = !one; $('#page').classList.toggle('wide', one);
+    if (one) show(i); else cur = -1;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('resize', fit);
+  document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener('change', fit));
+  </script>
+</body>
+</html>
