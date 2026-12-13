@@ -99,7 +99,7 @@
 
   /* ---------- Password: the emails are stored sealed, readable only in the browser once the password opens emails.bin ---------- */
   async function unseal(pw) {                     // a sealed file = salt (16) + iv (12) + AES-GCM data; the key comes from the password
-    const res = await fetch('emails.bin?v=202612121915', { cache: 'no-store' }); if (!res.ok) throw new Error('Could not load');
+    const res = await fetch('emails.bin?v=202612121930', { cache: 'no-store' }); if (!res.ok) throw new Error('Could not load');
     const buf = new Uint8Array(await res.arrayBuffer()), enc = new TextEncoder().encode(pw.trim().toLowerCase());
     const base = await crypto.subtle.importKey('raw', enc, 'PBKDF2', false, ['deriveKey']);
     const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: buf.slice(0, 16), iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
